@@ -15,7 +15,7 @@ public class Cd : ICommandInterface
     {
         if (!Path.Exists(newDirectory))
         {
-            Console.WriteLine($"cd: {newDirectory} does_not_exist: No such file or directory");
+            Console.WriteLine($"cd: {newDirectory}: No such file or directory");
             return Task.CompletedTask;
         }
         Environment.CurrentDirectory = newDirectory.ToString();
