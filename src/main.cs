@@ -20,6 +20,7 @@ while (true)
         Command.Echo => new Echo(parsedCommand.Value),
         Command.Type => new Type(parsedCommand.Value),
         Command.Pwd => new Pwd(),
+        Command.Cd => new Cd(parsedCommand.Value),
         _ => new RunExe(parsedCommand.Value),
     };
 

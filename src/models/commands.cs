@@ -4,6 +4,7 @@ public enum Command
     Echo,
     Type,
     Pwd,
+    Cd,
     None,
 }
 
