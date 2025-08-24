@@ -5,9 +5,14 @@ public class Cd : ICommandInterface
 
     public Cd(UserCommand command)
     {
-        if (command.Args.Count == 1)
+        if (command.Args.Count != 1)
         {
-            newDirectory = command.Args[0];
+            return;
+        }
+        newDirectory = command.Args[0];
+        if (command.Args[0] == "~")
+        {
+            newDirectory = Environment.GetEnvironmentVariable("HOME") ?? string.Empty;
         }
     }
 
