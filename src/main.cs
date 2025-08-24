@@ -19,13 +19,8 @@ while (true)
         Command.Exit => new Exit(parsedCommand.Value),
         Command.Echo => new Echo(parsedCommand.Value),
         Command.Type => new Type(parsedCommand.Value),
-        _ => null
+        _ => new RunExe(parsedCommand.Value),
     };
     
-    if (userCommand is null)
-    {
-        Console.WriteLine($"{command}: command not configured");
-        continue;
-    }
-    userCommand.Run();
+    await userCommand.Run();
 }

@@ -10,7 +10,7 @@ public class Type : ICommandInterface
         commandsToEvaluate = command.Args;
     }
 
-    public void Run()
+    public async Task Run()
     {
         TextInfo textInfo = CultureInfo.CurrentCulture.TextInfo;
         if (commandsToEvaluate.Count == 0)
@@ -24,7 +24,7 @@ public class Type : ICommandInterface
             {
                 Console.WriteLine($"{command} is a shell builtin");
             }
-            else if(IsCommandInPath(command, out string filePath))
+            else if(TryFindExe(command, out string filePath))
             {
                 Console.WriteLine($"{command} is {filePath}");
             }else
@@ -34,7 +34,7 @@ public class Type : ICommandInterface
         }
     }
 
-    private bool IsCommandInPath(string command, out string filePath)
+    public static bool TryFindExe(string command, out string filePath)
     {
         var paths = Environment.GetEnvironmentVariable("PATH")?.Split(":") ?? [];
         foreach (var path in paths)

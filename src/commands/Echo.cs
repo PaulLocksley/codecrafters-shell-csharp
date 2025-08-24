@@ -13,8 +13,9 @@ public class Echo: ICommandInterface
         output = command.Args.Aggregate((acumulator, word) => $"{acumulator} {word}");
     }
 
-    public void Run()
+    public Task Run()
     {
-       Console.WriteLine(output); 
+        Console.WriteLine(output);
+        return Task.CompletedTask;
     }
 }

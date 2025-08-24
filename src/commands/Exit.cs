@@ -11,8 +11,9 @@ public class Exit : ICommandInterface
         }
     }
 
-    public void Run()
+    public Task Run()
     {
         Environment.Exit(returnCode);
+        return Task.CompletedTask;
     }
 }

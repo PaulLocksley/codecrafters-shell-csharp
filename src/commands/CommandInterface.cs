@@ -1,5 +1,5 @@
 ﻿
 public interface ICommandInterface
 {
-   public void Run();
+   public Task Run();
 }

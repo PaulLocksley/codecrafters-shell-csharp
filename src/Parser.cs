@@ -17,7 +17,7 @@ public class Parser
             return new UserCommand(userCommand, commandList[1..].ToList());
         }
 
-        return null;
+        return new UserCommand(Command.None, commandList);
     }
 
 }

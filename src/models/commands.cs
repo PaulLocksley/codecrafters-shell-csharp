@@ -3,6 +3,7 @@ public enum Command
     Exit,
     Echo,
     Type,
+    None,
 }
 
 public struct UserCommand(Command command, IList<string> args)
