@@ -44,12 +44,10 @@ public class Type : ICommandInterface
                 continue;
             }
             var directoryInfo = new DirectoryInfo(path);
-            var match = directoryInfo.EnumerateFiles().Where(file => file.Name == command).ToArray();
-            if(match.Length > 0)
-            {
-                filePath = match[0].FullName;
-                return true;
-            };
+            var match = directoryInfo.EnumerateFiles(command).ToArray();
+            if (match.Length == 0) { continue; }
+            filePath = match[0].FullName;
+            return true;
         }
 
         filePath = string.Empty;
