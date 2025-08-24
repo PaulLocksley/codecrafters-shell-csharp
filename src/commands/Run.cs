@@ -31,7 +31,7 @@ public class RunExe : ICommandInterface
         }
         else
         {
-            Console.WriteLine($"command not found: {command}");
+            Console.WriteLine($"{command}: command not found");
         }
     }
 
