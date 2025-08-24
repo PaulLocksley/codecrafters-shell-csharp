@@ -10,7 +10,7 @@ public class Echo: ICommandInterface
             return;
         }
 
-        output = command.Args.Aggregate("", (acumulator, word) => $"{acumulator} {word}");
+        output = command.Args.Aggregate((acumulator, word) => $"{acumulator} {word}");
     }
 
     public void Run()
