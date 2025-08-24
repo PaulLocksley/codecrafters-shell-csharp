@@ -14,12 +14,21 @@ while (true)
         continue;
     }
 
-    ICommandInterface? userCommand;
+    ICommandInterface? userCommand = null;
     switch (parsedCommand.Value.Command)
     {
         case Command.Exit:
             userCommand = new Exit(parsedCommand.Value);
-            userCommand.Run();
+            break;
+        case Command.Echo:
+            userCommand = new Echo(parsedCommand.Value);
             break;
     }
+
+    if (userCommand is null)
+    {
+        Console.WriteLine($"{command}: command not configured");
+        continue;
+    }
+    userCommand.Run();
 }
