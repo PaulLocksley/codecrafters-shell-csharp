@@ -44,9 +44,15 @@ public class Type : ICommandInterface
                 continue;
             }
             var directoryInfo = new DirectoryInfo(path);
-            var match = directoryInfo.EnumerateFiles(command).ToArray();
-            if (match.Length == 0) { continue; }
-            filePath = match[0].FullName;
+            var match = directoryInfo.EnumerateFiles(command).FirstOrDefault();
+            if (match is null) { continue; }
+
+            if (!File.GetUnixFileMode(match.FullName).HasFlag(UnixFileMode.UserExecute))
+            {
+                continue;
+                
+            }
+            filePath = match.FullName;
             return true;
         }
 
