@@ -6,8 +6,20 @@ while (true)
 {
     Console.Write("$ ");
 
-    // Wait for user input
     var command = Console.ReadLine();
+    var parsedCommand = Parser.ParseCommand(command ?? string.Empty);
+    if (parsedCommand is null)
+    {
+        Console.WriteLine($"{command}: command not found");
+        continue;
+    }
 
-    Console.WriteLine($"{command}: command not found");
+    ICommandInterface? userCommand;
+    switch (parsedCommand.Value.Command)
+    {
+        case Command.Exit:
+            userCommand = new Exit(parsedCommand.Value);
+            userCommand.Run();
+            break;
+    }
 }
