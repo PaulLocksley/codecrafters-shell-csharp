@@ -19,8 +19,9 @@ while (true)
         Command.Exit => new Exit(parsedCommand.Value),
         Command.Echo => new Echo(parsedCommand.Value),
         Command.Type => new Type(parsedCommand.Value),
+        Command.Pwd => new Pwd(),
         _ => new RunExe(parsedCommand.Value),
     };
-    
+
     await userCommand.Run();
 }

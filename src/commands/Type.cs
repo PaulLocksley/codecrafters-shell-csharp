@@ -10,7 +10,7 @@ public class Type : ICommandInterface
         commandsToEvaluate = command.Args;
     }
 
-    public async Task Run()
+    public Task Run()
     {
         TextInfo textInfo = CultureInfo.CurrentCulture.TextInfo;
         if (commandsToEvaluate.Count == 0)
@@ -24,14 +24,16 @@ public class Type : ICommandInterface
             {
                 Console.WriteLine($"{command} is a shell builtin");
             }
-            else if(TryFindExe(command, out string filePath))
+            else if (TryFindExe(command, out string filePath))
             {
                 Console.WriteLine($"{command} is {filePath}");
-            }else
+            }
+            else
             {
                 Console.WriteLine($"{command}: not found");
             }
         }
+        return Task.CompletedTask;
     }
 
     public static bool TryFindExe(string command, out string filePath)
@@ -46,11 +48,11 @@ public class Type : ICommandInterface
             var directoryInfo = new DirectoryInfo(path);
             var match = directoryInfo.EnumerateFiles(command).FirstOrDefault();
             if (match is null) { continue; }
-
+#pragma warning disable CA1416
             if (!File.GetUnixFileMode(match.FullName).HasFlag(UnixFileMode.UserExecute))
             {
                 continue;
-                
+
             }
             filePath = match.FullName;
             return true;
