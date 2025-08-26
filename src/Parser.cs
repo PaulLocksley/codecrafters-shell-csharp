@@ -40,6 +40,11 @@ public class Parser
             char consideration = splitUserInput[1][i];
             if (consideration == splitingChar)
             {
+                if (i + 1 < splitUserInput[1].Length && splitUserInput[1][i + 1] == splitingChar)
+                {
+                    i += 2;
+                    continue;
+                }
                 tmp_word = parseString(tmp.ToString(), splitingChar);
                 if (tmp_word.Length > 0) { argumentList.Add(tmp_word); }
                 tmp.Clear();
@@ -57,7 +62,8 @@ public class Parser
         tmp_word = parseString(tmp.ToString(), splitingChar);
         if (tmp_word.Length > 0) { argumentList.Add(tmp_word); }
 
-
+        //echo 'example     world' 'shell''test' script''hello
+        //example     world shelltest scripthello
         return new UserCommand(inputCommand, argumentList);
     }
 
