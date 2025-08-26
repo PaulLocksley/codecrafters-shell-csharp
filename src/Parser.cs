@@ -40,7 +40,7 @@ public class Parser
             char consideration = splitUserInput[1][i];
             if (consideration == splitingChar)
             {
-                argumentList.Add(tmp.ToString());
+                argumentList.Add(parseString(tmp.ToString(), splitingChar));
                 tmp.Clear();
                 i++;
                 if (i >= splitUserInput[1].Length) { break; }
@@ -53,9 +53,18 @@ public class Parser
             }
             tmp.Append(consideration);
         }
-        if (tmp.Length > 0) { argumentList.Add(tmp.ToString()); }
+        if (tmp.Length > 0) { argumentList.Add(parseString(tmp.ToString(), splitingChar)); }
 
         return new UserCommand(inputCommand, argumentList);
+    }
+
+    private static string parseString(string entry, char seperator)
+    {
+        if (seperator == ' ')
+        {
+            return entry.Trim();
+        }
+        return entry;
     }
 
 }
