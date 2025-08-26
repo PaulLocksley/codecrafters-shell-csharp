@@ -40,7 +40,7 @@ public class Parser
             char consideration = splitUserInput[1][i];
             if (consideration == splitingChar)
             {
-                if (i + 1 < splitUserInput[1].Length && splitUserInput[1][i + 1] == splitingChar)
+                if (splitingChar != ' ' && i + 1 < splitUserInput[1].Length && splitUserInput[1][i + 1] == splitingChar)
                 {
                     i += 2;
                     continue;
