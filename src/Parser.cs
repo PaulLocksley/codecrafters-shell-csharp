@@ -17,8 +17,8 @@ public class Parser
         var splitUserInput = userInput.Split(' ', 2);
         var argumentList = new List<string>();
         var tmp = new StringBuilder();
-        char splitingChar = ' ';
         var inputCommand = Command.None;
+        var tmp_word = "";
         if (Enum.TryParse(textInfo.ToTitleCase(splitUserInput[0]), out Command userCommand))
         {
             inputCommand = userCommand;
@@ -28,7 +28,7 @@ public class Parser
             return new UserCommand(inputCommand, argumentList);
         }
 
-        splitingChar = splitUserInput[1][0] switch
+        char splitingChar = splitUserInput[1][0] switch
         {
             '\'' => '\'',
             '"' => '"',
@@ -40,7 +40,8 @@ public class Parser
             char consideration = splitUserInput[1][i];
             if (consideration == splitingChar)
             {
-                argumentList.Add(parseString(tmp.ToString(), splitingChar));
+                tmp_word = parseString(tmp.ToString(), splitingChar);
+                if (tmp_word.Length > 0) { argumentList.Add(tmp_word); }
                 tmp.Clear();
                 i++;
                 if (i >= splitUserInput[1].Length) { break; }
@@ -53,7 +54,9 @@ public class Parser
             }
             tmp.Append(consideration);
         }
-        if (tmp.Length > 0) { argumentList.Add(parseString(tmp.ToString(), splitingChar)); }
+        tmp_word = parseString(tmp.ToString(), splitingChar);
+        if (tmp_word.Length > 0) { argumentList.Add(tmp_word); }
+
 
         return new UserCommand(inputCommand, argumentList);
     }
