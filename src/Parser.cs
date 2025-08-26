@@ -36,13 +36,13 @@ public class Parser
 
         };
         for (int i = splitingChar == ' ' ? 0 : 1; i < splitUserInput[1].Length; i++)
-        {
+        {   //this is disgusting.
             char consideration = splitUserInput[1][i];
             if (consideration == splitingChar)
             {
                 if (splitingChar != ' ' && i + 1 < splitUserInput[1].Length && splitUserInput[1][i + 1] == splitingChar)
                 {
-                    i += 2;
+                    i += 1;
                     continue;
                 }
                 tmp_word = parseString(tmp.ToString(), splitingChar);
