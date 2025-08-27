@@ -7,6 +7,7 @@ public class Parser
     public static UserCommand? ParseCommand(string userInput)
     {
         char[] _splitChars = [' ', '"', '\''];
+        char[] concatChars = ['"', '\''];
 
         if (userInput == string.Empty)
         {
@@ -36,31 +37,36 @@ public class Parser
 
         };
         var inword = true;
+        char consideration = ' ';
         for (int i = splitingChar == ' ' ? 0 : 1; i < splitUserInput[1].Length; i++)
-        {   //this is disgusting.
-            char consideration = splitUserInput[1][i];
+        {
+            consideration = splitUserInput[1][i];
             if (consideration == splitingChar)
             {
-                if (splitingChar == '\'' && i + 1 < splitUserInput[1].Length && splitUserInput[1][i + 1] == splitingChar)
+                //check if the next word will be concatted.
+                if (i + 1 < splitUserInput[1].Length && concatChars.Contains(splitUserInput[1][i + 1]))
                 {
-                    i += 1;
+                    splitingChar = splitUserInput[1][i + 1];
+                    i++;
                     continue;
                 }
-                inword = false;
+                //if we find the end of the quote. or the end of the
                 tmp_word = parseString(tmp.ToString(), splitingChar);
-                if (tmp_word.Length > 0) { argumentList.Add(tmp_word); }
                 tmp.Clear();
-                i++;
-                if (i >= splitUserInput[1].Length) { break; }
-                consideration = splitUserInput[1][i];
-
-            }
-            if (_splitChars.Contains(consideration) && (!inword || splitingChar == ' '))
-            {
-                splitingChar = consideration;
-                inword = true;
+                if (tmp_word.Length == 0) { continue; }
+                argumentList.Add(tmp_word);
+                //fast forward to next split character
                 continue;
             }
+            //Special case to concat new string against whitespace separated string.
+            if (splitingChar == ' ' && concatChars.Contains(consideration))
+            {
+                splitingChar = consideration;
+                i++;
+                continue;
+                //concat and update split char if ' or " found
+            }
+
             tmp.Append(consideration);
         }
         tmp_word = parseString(tmp.ToString(), splitingChar);
