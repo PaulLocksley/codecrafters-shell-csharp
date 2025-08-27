@@ -46,6 +46,7 @@ public class Type : ICommandInterface
                 continue;
             }
             var directoryInfo = new DirectoryInfo(path);
+            Console.WriteLine($"The command is: {command}");
             var match = directoryInfo.EnumerateFiles(command).FirstOrDefault();
             if (match is null) { continue; }
 #pragma warning disable CA1416
