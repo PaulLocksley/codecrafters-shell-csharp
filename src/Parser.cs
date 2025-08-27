@@ -24,6 +24,11 @@ public class Parser
         {
             inputCommand = userCommand;
         }
+        else
+        {
+            //if this isn't real we need to add it back to the arguments.
+            splitUserInput[1] = $"{splitUserInput[0]} {splitUserInput[1]}";
+        }
         if (splitUserInput.Length == 1 || splitUserInput[1] == string.Empty)
         {
             return new UserCommand(inputCommand, argumentList);
