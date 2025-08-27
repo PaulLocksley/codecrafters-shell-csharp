@@ -35,6 +35,7 @@ public class Parser
             _ => ' ',
 
         };
+        var inword = true;
         for (int i = splitingChar == ' ' ? 0 : 1; i < splitUserInput[1].Length; i++)
         {   //this is disgusting.
             char consideration = splitUserInput[1][i];
@@ -45,6 +46,7 @@ public class Parser
                     i += 1;
                     continue;
                 }
+                inword = false;
                 tmp_word = parseString(tmp.ToString(), splitingChar);
                 if (tmp_word.Length > 0) { argumentList.Add(tmp_word); }
                 tmp.Clear();
@@ -53,10 +55,10 @@ public class Parser
                 consideration = splitUserInput[1][i];
 
             }
-            if (_splitChars.Contains(consideration))
+            if (_splitChars.Contains(consideration) && (!inword || splitingChar == ' '))
             {
-                if (consideration == ' ')//something here.
-                    splitingChar = consideration;
+                splitingChar = consideration;
+                inword = true;
                 continue;
             }
             tmp.Append(consideration);
