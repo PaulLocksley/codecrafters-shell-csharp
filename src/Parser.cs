@@ -6,7 +6,7 @@ public class Parser
 {
     public static UserCommand? ParseCommand(string userInput)
     {
-        char[] _splitChars = ['"', '\''];
+        char[] _splitChars = [' ', '"', '\''];
 
         if (userInput == string.Empty)
         {
@@ -40,7 +40,7 @@ public class Parser
             char consideration = splitUserInput[1][i];
             if (consideration == splitingChar)
             {
-                if (splitingChar != ' ' && i + 1 < splitUserInput[1].Length && splitUserInput[1][i + 1] == splitingChar)
+                if (splitingChar == '\'' && i + 1 < splitUserInput[1].Length && splitUserInput[1][i + 1] == splitingChar)
                 {
                     i += 1;
                     continue;
@@ -51,10 +51,12 @@ public class Parser
                 i++;
                 if (i >= splitUserInput[1].Length) { break; }
                 consideration = splitUserInput[1][i];
+
             }
             if (_splitChars.Contains(consideration))
             {
-                splitingChar = consideration;
+                if (consideration == ' ')//something here.
+                    splitingChar = consideration;
                 continue;
             }
             tmp.Append(consideration);
