@@ -56,11 +56,20 @@ public class Parser
                 if (tmp_word.Length == 0) { continue; }
                 argumentList.Add(tmp_word);
                 //fast forward to next split character
+                while (i < splitUserInput[1].Length && _splitChars.Contains(splitUserInput[1][i]))
+                {
+                    i++;
+                }
+                i--;
+                splitingChar = splitUserInput[1][i];
                 continue;
             }
             //Special case to concat new string against whitespace separated string.
             if (splitingChar == ' ' && concatChars.Contains(consideration))
             {
+                tmp_word = parseString(tmp.ToString(), splitingChar);
+                tmp.Clear();
+                tmp.Append(tmp_word);
                 splitingChar = consideration;
                 i++;
                 continue;
