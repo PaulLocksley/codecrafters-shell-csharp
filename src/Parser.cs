@@ -16,6 +16,7 @@ public class Parser
         TextInfo textInfo = CultureInfo.CurrentCulture.TextInfo;
         //todo quotes.
         var splitUserInput = userInput.Split(' ', 2);
+        if (splitUserInput.Length != 2) { splitUserInput = new string[] { splitUserInput[0], "" }; }
         var argumentList = new List<string>();
         var tmp = new StringBuilder();
         var inputCommand = Command.None;
