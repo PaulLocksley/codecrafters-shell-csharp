@@ -42,7 +42,6 @@ public class Parser
             _ => ' ',
 
         };
-        var inword = true;
         char consideration = ' ';
         for (int i = splitingChar == ' ' ? 0 : 1; i < splitUserInput[1].Length; i++)
         {
@@ -81,7 +80,7 @@ public class Parser
                 continue;
                 //concat and update split char if ' or " found
             }
-            if (consideration == '\\')
+            if (consideration == '\\' && splitingChar == ' ')
             {
                 i++;
                 if (i >= splitUserInput[1].Length) { continue; }
