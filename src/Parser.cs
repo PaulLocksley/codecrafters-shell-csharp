@@ -81,7 +81,12 @@ public class Parser
                 continue;
                 //concat and update split char if ' or " found
             }
-
+            if (consideration == '\\')
+            {
+                i++;
+                if (i >= splitUserInput[1].Length) { continue; }
+                consideration = splitUserInput[1][i];
+            }
             tmp.Append(consideration);
         }
         tmp_word = parseString(tmp.ToString(), splitingChar);
