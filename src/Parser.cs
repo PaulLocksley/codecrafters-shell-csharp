@@ -8,7 +8,7 @@ public class Parser
     {
         char[] _splitChars = [' ', '"', '\''];
         char[] concatChars = ['"', '\''];
-
+        char[] quotedLiteralEscapeCandiates = ['"', '\\'];
         if (userInput == string.Empty)
         {
             return null;
@@ -85,6 +85,14 @@ public class Parser
                 i++;
                 if (i >= splitUserInput[1].Length) { continue; }
                 consideration = splitUserInput[1][i];
+            }
+            if (consideration == '\\' && splitingChar == '"')
+            {
+                if (i + 1 < splitUserInput[1].Length && quotedLiteralEscapeCandiates.Contains(splitUserInput[1][i + 1]))
+                {
+                    i++;
+                    consideration = splitUserInput[1][i];
+                }
             }
             tmp.Append(consideration);
         }
