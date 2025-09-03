@@ -49,7 +49,7 @@ public class Parser
             if (consideration == splitingChar)
             {
                 //check if the next word will be concatted.
-                if (consideration != ' ' && i + 1 < splitUserInput[1].Length && (concatChars.Contains(splitUserInput[1][i + 1]) || concatChars.Contains(consideration)))
+                if (consideration != ' ' && i + 1 < splitUserInput[1].Length && (concatChars.Contains(splitUserInput[1][i + 1]) || (concatChars.Contains(consideration) && splitUserInput[1][i + 1] != ' ')))
                 {
                     splitingChar = splitUserInput[1][i + 1];
                     i++;
