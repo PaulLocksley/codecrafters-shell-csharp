@@ -48,11 +48,17 @@ public class Parser
             consideration = splitUserInput[1][i];
             if (consideration == splitingChar)
             {
-                //check if the next word will be concatted.
-                if (consideration != ' ' && i + 1 < splitUserInput[1].Length && (concatChars.Contains(splitUserInput[1][i + 1]) || (concatChars.Contains(consideration) && splitUserInput[1][i + 1] != ' ')))
+                //check if the next word will be concatted with back to back quote characters..
+                if (consideration != ' ' && i + 1 < splitUserInput[1].Length && concatChars.Contains(splitUserInput[1][i + 1]))
                 {
                     splitingChar = splitUserInput[1][i + 1];
                     i++;
+                    continue;
+                }
+                //we also need to concat if this character is a quote and the next on is not whitespace.
+                if (consideration != ' ' && i + 1 < splitUserInput[1].Length && concatChars.Contains(consideration) && splitUserInput[1][i + 1] != ' ')
+                {
+                    splitingChar = consideration;
                     continue;
                 }
                 //if we find the end of the quote. or the end of the
