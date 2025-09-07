@@ -19,11 +19,19 @@ public partial class InputController
         while (true)
         {
             keyIn = Console.ReadKey(intercept: true);
+            //Console.WriteLine((int)keyIn.KeyChar);
             if (keyIn.KeyChar == 10 || keyIn.KeyChar == 13)//return
             {
                 Console.Write("\n");
                 input.Append(currentWord);
                 break;
+            }
+            if (keyIn.KeyChar == 127)//backspace
+            {
+                if (currentWord.Length > 0) { currentWord.Length--; }
+                Console.CursorLeft = Math.Max(2, Console.CursorLeft - 1);
+                Console.Write(" ");
+                Console.CursorLeft--;
             }
             if (keyIn.KeyChar == 9)//tab
             {
