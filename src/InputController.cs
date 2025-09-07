@@ -9,7 +9,6 @@ public partial class InputController
     private string[] candidateList = [];
     private int candidateIdx = 0;
     private bool searchStringChanged = true;
-    private string searchBase = "";
     private StringBuilder input = new StringBuilder();
     private StringBuilder currentWord = new StringBuilder();
     private int StartOfWord = 2;
@@ -36,12 +35,18 @@ public partial class InputController
             if (keyIn.KeyChar == 9)//tab
             {
                 Console.WriteLine("tab pressey presed");
+                Console.WriteLine(currentWord.ToString());
+                Console.WriteLine(currentWord.ToString().Trim());
+                Console.WriteLine(currentWord.ToString().Trim());
                 if (searchStringChanged)
                 {
-                    searchBase = currentWord.ToString();
-                    candidateList = [.. trie.Retrieve(searchBase)];
+                    candidateList = [.. trie.Retrieve(currentWord.ToString())];
                     searchStringChanged = false;
                     candidateIdx = -1;
+                    foreach (var candiadte in candidateList)
+                    {
+                        Console.WriteLine($"{candiadte} -cdt");
+                    }
                 }
                 candidateIdx++;
                 if (candidateIdx < candidateList.Length)
