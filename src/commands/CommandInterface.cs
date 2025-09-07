@@ -109,6 +109,7 @@ public class BaseCommand
             else
             {
                Console.Write((char)ReadByte);
+               lastByte = ReadByte;
             }
          }
       });
