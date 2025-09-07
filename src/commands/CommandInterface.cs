@@ -109,6 +109,10 @@ public class BaseCommand
             }
          }
       });
+      if (standardOut is null)
+      {
+         Console.Write('\n');
+      }
       output.Close();
    }
 
