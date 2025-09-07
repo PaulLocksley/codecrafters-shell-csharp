@@ -1,16 +1,16 @@
 ﻿
 using System.Globalization;
 
-public class Type : ICommandInterface
+public class Type : BaseCommand
 {
     private IList<string> commandsToEvaluate;
 
-    public Type(UserCommand command)
+    public Type(UserCommand command) : base(command)
     {
         commandsToEvaluate = command.Args;
     }
 
-    public Task Run()
+    public override Task Run()
     {
         TextInfo textInfo = CultureInfo.CurrentCulture.TextInfo;
         if (commandsToEvaluate.Count == 0)

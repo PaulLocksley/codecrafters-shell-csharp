@@ -1,14 +1,14 @@
 ﻿
 using System.Runtime.InteropServices;
 
-public class Pwd : ICommandInterface
+public class Pwd : BaseCommand
 {
 
-    public Pwd()
+    public Pwd(UserCommand command) : base(command)
     {
     }
 
-    public Task Run()
+    public override Task Run()
     {
         Console.WriteLine(Environment.CurrentDirectory);
         return Task.CompletedTask;

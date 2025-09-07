@@ -1,10 +1,19 @@
-﻿using System.Globalization;
+﻿using System.ComponentModel;
+using System.Globalization;
+using System.Runtime.InteropServices.Swift;
 using System.Security.AccessControl;
 using System.Text;
+using System.Text.RegularExpressions;
 
-public class Parser
+public partial class Parser
 {
-    public static UserCommand? ParseCommand(string userInput)
+    [GeneratedRegex(@"^[12]?>>?$", RegexOptions.Compiled)]
+    private static partial Regex RedirectStandardOutPattern();
+    private bool nextArgIsOut = false;
+    private bool nextArgIsIn = false;
+    private bool nextArgIsErr = false;
+    private char splitingChar = ' ';
+    public UserCommand? ParseCommand(string userInput)
     {
         char[] _splitChars = [' ', '"', '\''];
         char[] concatChars = ['"', '\''];
@@ -17,13 +26,13 @@ public class Parser
         //todo quotes.
         var splitUserInput = userInput.Split(' ', 2);
         if (splitUserInput.Length != 2) { splitUserInput = new string[] { splitUserInput[0], "" }; }
-        var argumentList = new List<string>();
         var tmp = new StringBuilder();
-        var inputCommand = Command.None;
-        var tmp_word = "";
+        string tmp_word;
+
+        var returnCommand = new UserCommand(Command.None, new List<string>());
         if (Enum.TryParse(textInfo.ToTitleCase(splitUserInput[0]), out Command userCommand))
         {
-            inputCommand = userCommand;
+            returnCommand.Command = userCommand;
         }
         else
         {
@@ -32,22 +41,24 @@ public class Parser
         }
         if (splitUserInput.Length == 1 || splitUserInput[1] == string.Empty)
         {
-            return new UserCommand(inputCommand, argumentList);
+            return returnCommand;
         }
 
-        char splitingChar = splitUserInput[1][0] switch
+        splitingChar = splitUserInput[1][0] switch
         {
             '\'' => '\'',
             '"' => '"',
             _ => ' ',
 
         };
-        char consideration = ' ';
+        char consideration;
         for (int i = splitingChar == ' ' ? 0 : 1; i < splitUserInput[1].Length; i++)
         {
             consideration = splitUserInput[1][i];
+            //we have found the end of a word.
             if (consideration == splitingChar)
             {
+                //there is definitely a better way to model this whole state machine type thing. I will never know.
                 //check if the next word will be concatted with back to back quote characters..
                 if (consideration != ' ' && i + 1 < splitUserInput[1].Length && concatChars.Contains(splitUserInput[1][i + 1]))
                 {
@@ -62,10 +73,22 @@ public class Parser
                     continue;
                 }
                 //if we find the end of the quote. or the end of the
-                tmp_word = parseString(tmp.ToString(), splitingChar);
+                tmp_word = parseString(tmp.ToString());
                 tmp.Clear();
                 if (tmp_word.Length == 0) { continue; }
-                argumentList.Add(tmp_word);
+                //check for stdio redirection.
+                if (splitingChar == ' ' && (tmp_word.Contains('>') || tmp_word.Contains('<')))
+                {
+                    if (RedirectStandardOutPattern().IsMatch(tmp_word))
+                        nextArgIsOut = true;
+                    continue;
+                }
+                if (nextArgIsIn || nextArgIsErr || nextArgIsOut)
+                {
+                    addIoRedirectsToCommand(ref returnCommand, tmp_word);
+                    continue;
+                }
+                returnCommand.Args.Add(tmp_word);
                 //fast forward to next split character
                 while (i < splitUserInput[1].Length && _splitChars.Contains(splitUserInput[1][i]))
                 {
@@ -78,7 +101,7 @@ public class Parser
             //Special case to concat new string against whitespace separated string.
             if (splitingChar == ' ' && concatChars.Contains(consideration))
             {
-                tmp_word = parseString(tmp.ToString(), splitingChar);
+                tmp_word = parseString(tmp.ToString());
                 tmp.Clear();
                 tmp.Append(tmp_word);
                 splitingChar = consideration;
@@ -102,17 +125,35 @@ public class Parser
             }
             tmp.Append(consideration);
         }
-        tmp_word = parseString(tmp.ToString(), splitingChar);
-        if (tmp_word.Length > 0) { argumentList.Add(tmp_word); }
+        tmp_word = parseString(tmp.ToString());
+        if (tmp_word.Length > 0)
+        {
+            if (nextArgIsIn || nextArgIsErr || nextArgIsOut)
+            {
+                addIoRedirectsToCommand(ref returnCommand, tmp_word);
+            }
+            else
+            {
+                returnCommand.Args.Add(tmp_word);
+            }
+        }
 
         //echo 'example     world' 'shell''test' script''hello
         //example     world shelltest scripthello
-        return new UserCommand(inputCommand, argumentList);
-    }
 
-    private static string parseString(string entry, char seperator)
+        return returnCommand;
+    }
+    private void addIoRedirectsToCommand(ref UserCommand command, string word)
     {
-        if (seperator == ' ')
+        if (nextArgIsOut)
+            command.stdout = word;
+        nextArgIsErr = false;
+        nextArgIsIn = false;
+        nextArgIsOut = false;
+    }
+    private string parseString(string entry)
+    {
+        if (splitingChar == ' ')
         {
             return entry.Trim();
         }

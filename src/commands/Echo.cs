@@ -1,9 +1,11 @@
 ﻿
-public class Echo: ICommandInterface
+using System.Runtime.InteropServices.Swift;
+
+public class Echo : BaseCommand
 {
     private string output = string.Empty;
 
-    public Echo(UserCommand command)
+    public Echo(UserCommand command) : base(command)
     {
         if (command.Args.Count == 0)
         {
@@ -13,9 +15,9 @@ public class Echo: ICommandInterface
         output = command.Args.Aggregate((acumulator, word) => $"{acumulator} {word}");
     }
 
-    public Task Run()
+    public override Task Run()
     {
-        Console.WriteLine(output);
+        WriteToStdOut(output);
         return Task.CompletedTask;
     }
 }

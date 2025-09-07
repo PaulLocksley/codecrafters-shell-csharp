@@ -1,9 +1,9 @@
 ﻿
-public class Cd : ICommandInterface
+public class Cd : BaseCommand
 {
     private string newDirectory = string.Empty;
 
-    public Cd(UserCommand command)
+    public Cd(UserCommand command) : base(command)
     {
         if (command.Args.Count != 1)
         {
@@ -16,7 +16,7 @@ public class Cd : ICommandInterface
         }
     }
 
-    public Task Run()
+    public override Task Run()
     {
         if (!Path.Exists(newDirectory))
         {

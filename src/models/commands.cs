@@ -1,3 +1,5 @@
+using System.Runtime.InteropServices;
+
 public enum Command
 {
     Exit,
@@ -8,8 +10,19 @@ public enum Command
     None,
 }
 
-public struct UserCommand(Command command, IList<string> args)
+public struct UserCommand(Command command,
+                        IList<string> args,
+                        string? stdin = null,
+                        string? stdout = null,
+                        FileMode stdoutMode = FileMode.Append,
+                        string? stderr = null,
+                        FileMode stdErrMode = FileMode.Append)
 {
     public Command Command = command;
     public IList<string> Args = args;
+    public string? stdout = stdout;
+    public FileMode stdoutMode = stdoutMode;
+    public string? stderr = stderr;
+    public FileMode stdErrMode = stdErrMode;
+    public string? stdin = stdin;
 }
