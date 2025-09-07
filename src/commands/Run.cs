@@ -33,10 +33,9 @@ public class RunExe : BaseCommand
                 task.StartInfo.RedirectStandardOutput = true;
                 task.StartInfo.RedirectStandardError = true;
                 task.Start();
-                WriteToStdOut(task.StandardOutput);
-                WriteToStdErr(task.StandardError);
-                await task.WaitForExitAsync();
-                await Task.Delay(10);
+                var outTask = WriteToStdOut(task.StandardOutput);
+                var errTask = WriteToStdErr(task.StandardError);
+                await Task.WhenAll(task.WaitForExitAsync(), outTask, errTask);
             }
         }
         else

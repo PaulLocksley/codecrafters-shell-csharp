@@ -68,7 +68,7 @@ public class BaseCommand
       }
       Console.Error.WriteLine(output);
    }
-   public async void WriteToStdErr(StreamReader streamReader)
+   public async Task WriteToStdErr(StreamReader streamReader)
    {
       var output = streamReader.BaseStream;
       await Task.Run(() =>
@@ -90,7 +90,7 @@ public class BaseCommand
       });
       output.Close();
    }
-   public async void WriteToStdOut(StreamReader streamReader)
+   public async Task WriteToStdOut(StreamReader streamReader)
    {
       var output = streamReader.BaseStream;
       await Task.Run(() =>
