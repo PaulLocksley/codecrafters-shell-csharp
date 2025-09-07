@@ -109,6 +109,7 @@ public class BaseCommand
             }
          }
       });
+      standardOut?.WriteByte((byte)'\n');
       output.Close();
    }
 
