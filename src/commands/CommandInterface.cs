@@ -94,7 +94,7 @@ public class BaseCommand
    {
       var output = streamReader.BaseStream;
       int ReadByte = -1;
-      int lastByte = -1;
+      int lastByte = 10;
       await Task.Run(() =>
       {
          while (output.CanRead)
