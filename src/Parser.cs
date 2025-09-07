@@ -14,6 +14,7 @@ public partial class Parser
     private bool nextArgIsOut = false;
     private bool nextArgIsIn = false;
     private bool nextArgIsErr = false;
+    private bool isAppending = false;
     private char splitingChar = ' ';
     public UserCommand? ParseCommand(string userInput)
     {
@@ -85,6 +86,8 @@ public partial class Parser
                         nextArgIsOut = true;
                     if (RedirectStandardErrPattern().IsMatch(tmp_word))
                         nextArgIsErr = true;
+                    if (tmp_word.Contains(">>"))
+                        isAppending = true;
                     continue;
                 }
                 if (nextArgIsIn || nextArgIsErr || nextArgIsOut)
@@ -150,12 +153,19 @@ public partial class Parser
     private void addIoRedirectsToCommand(ref UserCommand command, string word)
     {
         if (nextArgIsOut)
+        {
             command.stdout = word;
+            command.stdoutMode = isAppending ? FileMode.Append : FileMode.CreateNew;
+        }
         if (nextArgIsErr)
+        {
             command.stderr = word;
+            command.stdErrMode = isAppending ? FileMode.Append : FileMode.CreateNew;
+        }
         nextArgIsErr = false;
         nextArgIsIn = false;
         nextArgIsOut = false;
+        isAppending = false;
     }
     private string parseString(string entry)
     {
