@@ -9,9 +9,8 @@ public partial class InputController
     private Trie<string> trie;
     private string[] candidateList = [];
     private bool searchStringChanged = true;
-    private StringBuilder input = new StringBuilder();
+    private List<string> input = new List<string>();
     private StringBuilder currentWord = new StringBuilder();
-    private int StartOfWord = 2;
     public string CollectInput()
     {
         ConsoleKeyInfo keyIn;
@@ -22,15 +21,26 @@ public partial class InputController
             if (keyIn.KeyChar == 10 || keyIn.KeyChar == 13)//return
             {
                 Console.Write("\n");
-                input.Append(currentWord);
+                input.Add(currentWord.ToString());
                 break;
             }
             if (keyIn.KeyChar == 127)//backspace
             {
                 if (currentWord.Length > 0) { currentWord.Length--; }
+                else
+                {
+                    if (input.Count > 0)
+                    {
+                        currentWord.Append(input.Last());
+                        input.RemoveAt(input.Count - 1);
+                    }
+
+                }
                 Console.CursorLeft = Math.Max(2, Console.CursorLeft - 1);
                 Console.Write(" ");
                 Console.CursorLeft--;
+                searchStringChanged = true;
+                continue;
             }
             if (keyIn.KeyChar == 9)//tab
             {
@@ -40,12 +50,12 @@ public partial class InputController
                     searchStringChanged = false;
 
                 }
-                if (candidateList.Length == 1 && currentWord.ToString() != candidateList[0])
+                if (candidateList.Length == 1 && currentWord.ToString().Trim() != candidateList[0])
                 {
-                    var startidx = currentWord.Length;
-                    Console.Write(candidateList[0].Substring(startidx));
+                    Console.Write(candidateList[0][currentWord.Length..]);
+                    Console.Write(' ');
                     currentWord.Clear();
-                    currentWord.Append(candidateList[0]);
+                    input.Add(candidateList[0] + ' ');
                 }
                 if (candidateList.Length == 0)
                 {
@@ -67,14 +77,13 @@ public partial class InputController
             currentWord.Append(keyIn.KeyChar);
             if (keyIn.KeyChar == 32)//space
             {
-                input.Append(currentWord);
-                StartOfWord = Console.CursorLeft;
+                input.Add(currentWord.ToString());
                 currentWord.Clear();
             }
             Console.Write(keyIn.KeyChar);
             //break;
         }
-        var returnString = input.ToString();
+        var returnString = string.Join("", input);
         input.Clear();
         return returnString;
     }
