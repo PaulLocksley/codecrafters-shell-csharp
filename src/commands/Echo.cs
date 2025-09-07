@@ -17,7 +17,7 @@ public class Echo : BaseCommand
 
     public override Task Run()
     {
-        WriteToStdOut(output);
+        WriteToStdOut(output + "\n");
         return Task.CompletedTask;
     }
 }
