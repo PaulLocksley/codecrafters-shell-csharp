@@ -151,6 +151,8 @@ public partial class Parser
     {
         if (nextArgIsOut)
             command.stdout = word;
+        if (nextArgIsErr)
+            command.stderr = word;
         nextArgIsErr = false;
         nextArgIsIn = false;
         nextArgIsOut = false;
