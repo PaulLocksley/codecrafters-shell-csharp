@@ -36,6 +36,7 @@ public class RunExe : BaseCommand
                 var outTask = WriteToStdOut(task.StandardOutput);
                 var errTask = WriteToStdErr(task.StandardError);
                 await Task.WhenAll(task.WaitForExitAsync(), outTask, errTask);
+                WriteToStdOut("\n");
             }
         }
         else
