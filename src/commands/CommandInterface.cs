@@ -77,11 +77,10 @@ public class BaseCommand
          while (output.CanRead)
          {
             var ReadByte = output.ReadByte();
-            if (ReadByte == -1) { return; }
+            if (ReadByte == -1) { break; }
             if (StandardError is not null)
             {
                StandardError.WriteByte((byte)ReadByte);
-               return;
             }
             else
             {
@@ -89,6 +88,7 @@ public class BaseCommand
             }
          }
       });
+      output.Close();
    }
    public async void WriteToStdOut(StreamReader streamReader)
    {
@@ -98,11 +98,10 @@ public class BaseCommand
          while (output.CanRead)
          {
             var ReadByte = output.ReadByte();
-            if (ReadByte == -1) { return; }
+            if (ReadByte == -1) { break; }
             if (standardOut is not null)
             {
                standardOut.WriteByte((byte)ReadByte);
-               return;
             }
             else
             {
@@ -110,6 +109,7 @@ public class BaseCommand
             }
          }
       });
+      output.Close();
    }
 
    public void CloseFiles()

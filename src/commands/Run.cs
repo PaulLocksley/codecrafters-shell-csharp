@@ -36,7 +36,7 @@ public class RunExe : BaseCommand
                 WriteToStdOut(task.StandardOutput);
                 WriteToStdErr(task.StandardError);
                 await task.WaitForExitAsync();
-
+                await Task.Delay(10);
             }
         }
         else
