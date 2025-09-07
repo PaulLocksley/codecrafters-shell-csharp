@@ -10,7 +10,7 @@ public class Pwd : BaseCommand
 
     public override Task Run()
     {
-        WriteToStdOut(Environment.CurrentDirectory);
+        WriteToStdOut(Environment.CurrentDirectory + "\n");
         return Task.CompletedTask;
     }
 }

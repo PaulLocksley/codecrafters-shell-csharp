@@ -20,7 +20,7 @@ public class Cd : BaseCommand
     {
         if (!Path.Exists(newDirectory))
         {
-            WriteToStdOut($"cd: {newDirectory}: No such file or directory");
+            WriteToStdOut($"cd: {newDirectory}: No such file or directory\n");
             return Task.CompletedTask;
         }
         Environment.CurrentDirectory = newDirectory.ToString();

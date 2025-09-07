@@ -15,7 +15,7 @@ public class RunExe : BaseCommand
     {
         if (commandsToEvaluate.Length == 0)
         {
-            WriteToStdOut("");
+            WriteToStdOut("\n");
             return;
         }
 
@@ -40,7 +40,7 @@ public class RunExe : BaseCommand
         }
         else
         {
-            WriteToStdOut($"{command}: command not found");
+            WriteToStdOut($"{command}: command not found\n");
         }
     }
 
