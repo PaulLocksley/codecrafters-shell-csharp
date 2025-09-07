@@ -1,4 +1,5 @@
-﻿using System.Security.Cryptography.X509Certificates;
+﻿using System.Net.NetworkInformation;
+using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using Gma.DataStructures.StringSearch;
 
@@ -7,7 +8,6 @@ public partial class InputController
 {
     private Trie<string> trie;
     private string[] candidateList = [];
-    private int candidateIdx = 0;
     private bool searchStringChanged = true;
     private StringBuilder input = new StringBuilder();
     private StringBuilder currentWord = new StringBuilder();
@@ -34,29 +34,32 @@ public partial class InputController
             }
             if (keyIn.KeyChar == 9)//tab
             {
-                Console.WriteLine("tab pressey presed");
-                Console.WriteLine(currentWord.ToString());
-                Console.WriteLine(currentWord.ToString().Trim());
-                Console.WriteLine(currentWord.ToString().Trim());
                 if (searchStringChanged)
                 {
                     candidateList = [.. trie.Retrieve(currentWord.ToString())];
                     searchStringChanged = false;
-                    candidateIdx = -1;
-                    foreach (var candiadte in candidateList)
-                    {
-                        Console.WriteLine($"{candiadte} -cdt");
-                    }
+
                 }
-                candidateIdx++;
-                if (candidateIdx < candidateList.Length)
+                if (candidateList.Length == 1 && currentWord.ToString() != candidateList[0])
                 {
-                    Console.CursorLeft = StartOfWord;
-                    Console.Write(' ' * 10);
-                    Console.CursorLeft = StartOfWord;
-                    Console.Write(candidateList[candidateIdx]);
+                    var startidx = currentWord.Length;
+                    Console.Write(candidateList[0].Substring(startidx));
                     currentWord.Clear();
-                    currentWord.Append(candidateList[candidateIdx]);
+                    currentWord.Append(candidateList[0]);
+                }
+                if (candidateList.Length == 0)
+                {
+                    //0 logic
+                }
+                if (candidateList.Length > 1)
+                {
+                    //list of args ie:
+                    //paull@pauls-gaming-pc:~/proj/tmp/codecrafters/codecrafters-shell-csharp$ code
+                    // code             code.cmd         codecrafters     code-tunnel.exe
+                    // paull@pauls-gaming-pc:~/proj/tmp/codecrafters/codecrafters-shell-csharp$ code
+                    // code             code.cmd         codecrafters     code-tunnel.exe
+                    // paull@pauls-gaming-pc:~/proj/tmp/codecrafters/codecrafters-shell-csharp$ code
+                    // code             code.cmd         codecrafters     code-tunnel.exe
                 }
                 continue;
             }
