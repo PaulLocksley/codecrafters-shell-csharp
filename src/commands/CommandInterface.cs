@@ -114,7 +114,10 @@ public class BaseCommand
          }
       });
       if (lastByte != 10)
-         standardOut?.WriteByte((byte)'\n');
+      {
+         if (standardOut is null) { Console.Write('\n'); }
+         else { standardOut.WriteByte((byte)'\n'); }
+      }
       output.Close();
    }
 
