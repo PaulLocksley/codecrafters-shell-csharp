@@ -7,8 +7,10 @@ using System.Text.RegularExpressions;
 
 public partial class Parser
 {
-    [GeneratedRegex(@"^[12]?>>?$", RegexOptions.Compiled)]
+    [GeneratedRegex(@"^1>>?$", RegexOptions.Compiled)]
     private static partial Regex RedirectStandardOutPattern();
+    [GeneratedRegex(@"^2>>?$", RegexOptions.Compiled)]
+    private static partial Regex RedirectStandardErrPattern();
     private bool nextArgIsOut = false;
     private bool nextArgIsIn = false;
     private bool nextArgIsErr = false;
@@ -81,6 +83,8 @@ public partial class Parser
                 {
                     if (RedirectStandardOutPattern().IsMatch(tmp_word))
                         nextArgIsOut = true;
+                    if (RedirectStandardErrPattern().IsMatch(tmp_word))
+                        nextArgIsErr = true;
                     continue;
                 }
                 if (nextArgIsIn || nextArgIsErr || nextArgIsOut)
