@@ -53,7 +53,7 @@ public class BaseCommand
          standardOut.Write(Encoding.ASCII.GetBytes(output));
          return;
       }
-      Console.WriteLine(output);
+      Console.Write(output);
    }
    public void WriteToStdErr(string output)
    {
@@ -62,7 +62,7 @@ public class BaseCommand
          StandardError.Write(Encoding.ASCII.GetBytes(output));
          return;
       }
-      Console.Error.WriteLine(output);
+      Console.Error.Write(output);
    }
    public async Task WriteToStdErr(StreamReader streamReader)
    {
