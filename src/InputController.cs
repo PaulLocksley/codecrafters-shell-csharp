@@ -48,18 +48,16 @@ public partial class InputController
                 {
                     candidateList = [.. trie.Retrieve(currentWord.ToString())];
                     searchStringChanged = false;
-
                 }
                 if (candidateList.Length == 1 && currentWord.ToString().Trim() != candidateList[0])
                 {
-                    Console.Write(candidateList[0][currentWord.Length..]);
-                    Console.Write(' ');
+                    Console.Write(candidateList[0][currentWord.Length..] + ' ');
                     currentWord.Clear();
                     input.Add(candidateList[0] + ' ');
                 }
                 if (candidateList.Length == 0)
                 {
-                    //0 logic
+                    Console.Write('\x07');
                 }
                 if (candidateList.Length > 1)
                 {
@@ -81,7 +79,6 @@ public partial class InputController
                 currentWord.Clear();
             }
             Console.Write(keyIn.KeyChar);
-            //break;
         }
         var returnString = string.Join("", input);
         input.Clear();
@@ -93,11 +90,22 @@ public partial class InputController
         var commandList = new HashSet<string>();
         commandList.UnionWith(Enum.GetValues<Command>().Where(c => c != Command.None).Select(c => c.ToString().ToLower()));
         //search path.
+        // var paths = Environment.GetEnvironmentVariable("PATH")?.Split(":") ?? [];
+        // foreach (var path in paths)
+        // {
+        //     if (!Path.IsPathFullyQualified(path) || !Path.Exists(path))
+        //     {
+        //         continue;
+        //     }
+        //     var directoryInfo = new DirectoryInfo(path);
+        //     commandList.UnionWith(directoryInfo.EnumerateFiles().Select(di => di.Name));
+        // }
         trie = new Trie<string>();
         foreach (var command in commandList)
         {
             trie.Add(command, command);
         }
+        Console.WriteLine(commandList.Count);
     }
 
 }

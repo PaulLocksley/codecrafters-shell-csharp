@@ -1,12 +1,12 @@
 using System.Net;
 using System.Net.Sockets;
 
+var InputController = new InputController();
 // Uncomment this line to pass the first stage
 while (true)
 {
     Console.Write("$ ");
-
-    var command = new InputController().CollectInput();
+    var command = InputController.CollectInput();
     var parsedCommand = new Parser().ParseCommand(command ?? string.Empty);
     if (parsedCommand is null)
     {
