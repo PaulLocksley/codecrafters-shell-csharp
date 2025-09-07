@@ -6,7 +6,7 @@ while (true)
 {
     Console.Write("$ ");
 
-    var command = Console.ReadLine();
+    var command = new InputController().CollectInput();
     var parsedCommand = new Parser().ParseCommand(command ?? string.Empty);
     if (parsedCommand is null)
     {

@@ -8,4 +8,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <PackageReference Include="TrieNet" Version="1.0.3.26316" />
+  </ItemGroup>
+
 </Project>

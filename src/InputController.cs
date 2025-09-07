@@ -1,0 +1,78 @@
+﻿using System.Security.Cryptography.X509Certificates;
+using System.Text;
+using Gma.DataStructures.StringSearch;
+
+
+public partial class InputController
+{
+    private Trie<string> trie;
+    private string[] candidateList = [];
+    private int candidateIdx = 0;
+    private bool searchStringChanged = true;
+    private string searchBase = "";
+    private StringBuilder input = new StringBuilder();
+    private StringBuilder currentWord = new StringBuilder();
+    private int StartOfWord = 2;
+    public string CollectInput()
+    {
+        ConsoleKeyInfo keyIn;
+        while (true)
+        {
+            keyIn = Console.ReadKey(intercept: true);
+            if (keyIn.KeyChar == 10 || keyIn.KeyChar == 13)//return
+            {
+                Console.Write("\n");
+                input.Append(currentWord);
+                break;
+            }
+            if (keyIn.KeyChar == 9)//tab
+            {
+                if (searchStringChanged)
+                {
+                    searchBase = currentWord.ToString();
+                    candidateList = [.. trie.Retrieve(searchBase)];
+                    searchStringChanged = false;
+                    candidateIdx = -1;
+                }
+                candidateIdx++;
+                if (candidateIdx < candidateList.Length)
+                {
+                    Console.CursorLeft = StartOfWord;
+                    Console.Write(' ' * 10);
+                    Console.CursorLeft = StartOfWord;
+                    Console.Write(candidateList[candidateIdx]);
+                    currentWord.Clear();
+                    currentWord.Append(candidateList[candidateIdx]);
+                }
+                continue;
+            }
+            searchStringChanged = true;
+            currentWord.Append(keyIn.KeyChar);
+            if (keyIn.KeyChar == 32)//space
+            {
+                input.Append(currentWord);
+                StartOfWord = Console.CursorLeft;
+                currentWord.Clear();
+            }
+            Console.Write(keyIn.KeyChar);
+            //break;
+        }
+        var returnString = input.ToString();
+        input.Clear();
+        return returnString;
+    }
+
+    public InputController()
+    {
+        var commandList = new HashSet<string>();
+        commandList.UnionWith(Enum.GetValues<Command>().Where(c => c != Command.None).Select(c => c.ToString().ToLower()));
+        //search path.
+        trie = new Trie<string>();
+        foreach (var command in commandList)
+        {
+            trie.Add(command, command);
+        }
+    }
+
+}
+
