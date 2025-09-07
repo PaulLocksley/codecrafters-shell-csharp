@@ -15,7 +15,7 @@ public class RunExe : BaseCommand
     {
         if (commandsToEvaluate.Length == 0)
         {
-            Console.WriteLine("");
+            WriteToStdOut("");
             return;
         }
 
@@ -23,15 +23,25 @@ public class RunExe : BaseCommand
         var args = commandsToEvaluate[1..];
         if (Type.TryFindExe(command, out string filePath))
         {
-            var process = Process.Start(new ProcessStartInfo(command, args));
-            while (process is not null && !process.HasExited)
+            using (Process task = new Process())
             {
-                await Task.Delay(100);
+                task.StartInfo.FileName = command;
+                foreach (var arg in args)
+                {
+                    task.StartInfo.ArgumentList.Add(arg);
+                }
+                task.StartInfo.RedirectStandardOutput = true;
+                task.StartInfo.RedirectStandardError = true;
+                task.Start();
+                WriteToStdOut(task.StandardOutput);
+                WriteToStdErr(task.StandardError);
+                await task.WaitForExitAsync();
+
             }
         }
         else
         {
-            Console.WriteLine($"{command}: command not found");
+            WriteToStdOut($"{command}: command not found");
         }
     }
 

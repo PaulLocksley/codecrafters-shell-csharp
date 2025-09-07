@@ -1,4 +1,5 @@
 ﻿
+using System.ComponentModel.DataAnnotations;
 using System.Text;
 
 public class BaseCommand
@@ -67,6 +68,50 @@ public class BaseCommand
       }
       Console.Error.WriteLine(output);
    }
+   public async void WriteToStdErr(StreamReader streamReader)
+   {
+      var output = streamReader.BaseStream;
+      await Task.Run(() =>
+      {
+
+         while (output.CanRead)
+         {
+            var ReadByte = output.ReadByte();
+            if (ReadByte == -1) { return; }
+            if (StandardError is not null)
+            {
+               StandardError.WriteByte((byte)ReadByte);
+               return;
+            }
+            else
+            {
+               Console.Error.Write((char)ReadByte);
+            }
+         }
+      });
+   }
+   public async void WriteToStdOut(StreamReader streamReader)
+   {
+      var output = streamReader.BaseStream;
+      await Task.Run(() =>
+      {
+         while (output.CanRead)
+         {
+            var ReadByte = output.ReadByte();
+            if (ReadByte == -1) { return; }
+            if (standardOut is not null)
+            {
+               standardOut.WriteByte((byte)ReadByte);
+               return;
+            }
+            else
+            {
+               Console.Write((char)ReadByte);
+            }
+         }
+      });
+   }
+
    public void CloseFiles()
    {
       standardIn?.Close();

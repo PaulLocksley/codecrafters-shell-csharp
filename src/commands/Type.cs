@@ -22,15 +22,15 @@ public class Type : BaseCommand
         {
             if (Enum.TryParse(textInfo.ToTitleCase(command), out Command parsedCommand))
             {
-                Console.WriteLine($"{command} is a shell builtin");
+                WriteToStdOut($"{command} is a shell builtin");
             }
             else if (TryFindExe(command, out string filePath))
             {
-                Console.WriteLine($"{command} is {filePath}");
+                WriteToStdOut($"{command} is {filePath}");
             }
             else
             {
-                Console.WriteLine($"{command}: not found");
+                WriteToStdOut($"{command}: not found");
             }
         }
         return Task.CompletedTask;
