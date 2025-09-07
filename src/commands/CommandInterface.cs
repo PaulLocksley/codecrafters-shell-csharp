@@ -93,15 +93,18 @@ public class BaseCommand
    public async Task WriteToStdOut(StreamReader streamReader)
    {
       var output = streamReader.BaseStream;
+      int ReadByte = -1;
+      int lastByte = -1;
       await Task.Run(() =>
       {
          while (output.CanRead)
          {
-            var ReadByte = output.ReadByte();
+            ReadByte = output.ReadByte();
             if (ReadByte == -1) { break; }
             if (standardOut is not null)
             {
                standardOut.WriteByte((byte)ReadByte);
+               lastByte = ReadByte;
             }
             else
             {
@@ -109,7 +112,8 @@ public class BaseCommand
             }
          }
       });
-      standardOut?.WriteByte((byte)'\n');
+      if (lastByte != 10)
+         standardOut?.WriteByte((byte)'\n');
       output.Close();
    }
 
