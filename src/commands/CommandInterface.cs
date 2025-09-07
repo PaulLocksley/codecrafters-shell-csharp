@@ -25,9 +25,7 @@ public class BaseCommand
          }
          else
          {
-            if (UserCommandInput.stdoutMode == FileMode.CreateNew)
-               File.Delete(output_file);
-            standardOut = File.OpenWrite(output_file);
+            standardOut = File.Open(output_file, UserCommandInput.stdoutMode, FileAccess.Write);
          }
       }
       if (UserCommandInput.stderr is not null)
@@ -39,9 +37,7 @@ public class BaseCommand
          }
          else
          {
-            if (UserCommandInput.stdErrMode == FileMode.CreateNew)
-               File.Delete(error_file);
-            StandardError = File.OpenWrite(error_file);
+            StandardError = File.Open(error_file, UserCommandInput.stdErrMode, FileAccess.Write);
          }
       }
       if (UserCommandInput.stdin is not null)

@@ -155,12 +155,12 @@ public partial class Parser
         if (nextArgIsOut)
         {
             command.stdout = word;
-            command.stdoutMode = isAppending ? FileMode.Append : FileMode.CreateNew;
+            command.stdoutMode = isAppending ? FileMode.Append : FileMode.Create;
         }
         if (nextArgIsErr)
         {
             command.stderr = word;
-            command.stdErrMode = isAppending ? FileMode.Append : FileMode.CreateNew;
+            command.stdErrMode = isAppending ? FileMode.Append : FileMode.Create;
         }
         nextArgIsErr = false;
         nextArgIsIn = false;
