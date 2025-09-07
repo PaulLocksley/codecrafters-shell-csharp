@@ -19,7 +19,7 @@ public partial class InputController
         while (true)
         {
             keyIn = Console.ReadKey(intercept: true);
-            //Console.WriteLine((int)keyIn.KeyChar);
+            Console.WriteLine((int)keyIn.KeyChar);
             if (keyIn.KeyChar == 10 || keyIn.KeyChar == 13)//return
             {
                 Console.Write("\n");
