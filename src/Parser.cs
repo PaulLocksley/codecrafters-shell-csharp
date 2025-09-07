@@ -7,7 +7,7 @@ using System.Text.RegularExpressions;
 
 public partial class Parser
 {
-    [GeneratedRegex(@"^1>>?$", RegexOptions.Compiled)]
+    [GeneratedRegex(@"^1?>>?$", RegexOptions.Compiled)]
     private static partial Regex RedirectStandardOutPattern();
     [GeneratedRegex(@"^2>>?$", RegexOptions.Compiled)]
     private static partial Regex RedirectStandardErrPattern();
