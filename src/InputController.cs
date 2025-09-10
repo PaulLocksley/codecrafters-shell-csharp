@@ -68,8 +68,7 @@ public partial class InputController
                     if (common_prefix is not null)
                     {
                         Console.Write(common_prefix[currentWord.Length..]);
-                        currentWord.Clear();
-                        input.Add(common_prefix);
+                        currentWord.Append(common_prefix[currentWord.Length..]);
                         continue;
                     }
                     if (!getBelledKid)
