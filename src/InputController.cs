@@ -48,6 +48,7 @@ public partial class InputController
                 {
                     candidateList = [.. trie.Retrieve(currentWord.ToString())];
                     searchStringChanged = false;
+                    //Console.WriteLine($"\nPossible candidates are {string.Join(" ", candidateList)}");
                 }
                 if (candidateList.Length == 1 && currentWord.ToString().Trim() != candidateList[0])
                 {
@@ -82,6 +83,7 @@ public partial class InputController
         }
         var returnString = string.Join("", input);
         input.Clear();
+        currentWord.Clear();
         return returnString;
     }
 
@@ -90,23 +92,21 @@ public partial class InputController
         var commandList = new HashSet<string>();
         commandList.UnionWith(Enum.GetValues<Command>().Where(c => c != Command.None).Select(c => c.ToString().ToLower()));
         //search path.
-        // var paths = Environment.GetEnvironmentVariable("PATH")?.Split(":") ?? [];
-        // foreach (var path in paths)
-        // {
-        //     if (!Path.IsPathFullyQualified(path) || !Path.Exists(path))
-        //     {
-        //         continue;
-        //     }
-        //     var directoryInfo = new DirectoryInfo(path);
-        //     commandList.UnionWith(directoryInfo.EnumerateFiles().Select(di => di.Name));
-        // }
+        var paths = Environment.GetEnvironmentVariable("PATH")?.Split(":") ?? [];
+        foreach (var path in paths)
+        {
+            if (!Path.IsPathFullyQualified(path) || !Path.Exists(path))
+            {
+                continue;
+            }
+            var directoryInfo = new DirectoryInfo(path);
+            commandList.UnionWith(directoryInfo.EnumerateFiles().Select(di => di.Name));
+        }
         trie = new Trie<string>();
         foreach (var command in commandList)
         {
             trie.Add(command, command);
         }
-        Console.WriteLine(commandList.Count);
     }
-
 }
 
