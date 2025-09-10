@@ -64,6 +64,14 @@ public partial class InputController
                 }
                 if (candidateList.Length > 1)
                 {
+                    var common_prefix = getCommonPrefix(candidateList);
+                    if (common_prefix is not null)
+                    {
+                        Console.Write(common_prefix[currentWord.Length..]);
+                        currentWord.Clear();
+                        input.Add(common_prefix);
+                        continue;
+                    }
                     if (!getBelledKid)
                     {
                         getBelledKid = true;
@@ -120,6 +128,15 @@ public partial class InputController
         {
             trie.Add(command, command);
         }
+    }
+    private string? getCommonPrefix(string[] candidates)
+    {
+        var smallestElement = candidateList.Aggregate((x, y) => x.Length < y.Length ? x : y);
+        if (candidateList.All(x => x.StartsWith(smallestElement)))
+        {
+            return smallestElement;
+        }
+        return null;
     }
 }
 
