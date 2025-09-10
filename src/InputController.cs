@@ -48,6 +48,7 @@ public partial class InputController
                 if (searchStringChanged)
                 {
                     candidateList = [.. trie.Retrieve(currentWord.ToString())];
+                    Array.Sort(candidateList);
                     searchStringChanged = false;
                     //Console.WriteLine($"\nPossible candidates are {string.Join(" ", candidateList)}");
                 }
