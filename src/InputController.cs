@@ -11,6 +11,7 @@ public partial class InputController
     private bool searchStringChanged = true;
     private List<string> input = new List<string>();
     private StringBuilder currentWord = new StringBuilder();
+    private bool getBelledKid = false;
     public string CollectInput()
     {
         ConsoleKeyInfo keyIn;
@@ -62,6 +63,15 @@ public partial class InputController
                 }
                 if (candidateList.Length > 1)
                 {
+                    if (!getBelledKid)
+                    {
+                        getBelledKid = true;
+                        Console.Write('\x07');
+                        continue;
+                    }
+                    Console.Write('\n');
+                    Console.WriteLine(string.Join("  ", candidateList));
+                    Console.Write($"$ {input.Aggregate("", (x, y) => x + y)}{currentWord}");
                     //list of args ie:
                     //paull@pauls-gaming-pc:~/proj/tmp/codecrafters/codecrafters-shell-csharp$ code
                     // code             code.cmd         codecrafters     code-tunnel.exe
@@ -70,6 +80,7 @@ public partial class InputController
                     // paull@pauls-gaming-pc:~/proj/tmp/codecrafters/codecrafters-shell-csharp$ code
                     // code             code.cmd         codecrafters     code-tunnel.exe
                 }
+                getBelledKid = false;
                 continue;
             }
             searchStringChanged = true;
@@ -80,6 +91,7 @@ public partial class InputController
                 currentWord.Clear();
             }
             Console.Write(keyIn.KeyChar);
+            getBelledKid = false;
         }
         var returnString = string.Join("", input);
         input.Clear();
