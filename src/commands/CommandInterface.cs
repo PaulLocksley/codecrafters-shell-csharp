@@ -10,6 +10,7 @@ public class BaseCommand
    public UserCommand UserCommandInput;
    public Stream? standardOut;
    public Stream? standardIn;
+   public SemaphoreSlim writingToInput = new SemaphoreSlim(1);
    public Stream? StandardError;
    public BaseCommand? targetCommand = null;
    public virtual Task Run()
@@ -110,32 +111,36 @@ public class BaseCommand
       var output = streamReader.BaseStream;
       int ReadByte = -1;
       int lastByte = 10;
-      await Task.Run(async () =>
+      if (targetCommand is not null)
       {
-         while (output.CanRead)
+         await targetCommand.writingToInput.WaitAsync();
+      }
+      await Task.Run(async () =>
          {
-            ReadByte = output.ReadByte();
-            if (ReadByte == -1) { break; }
-            if (targetCommand is not null)
+            while (output.CanRead)
             {
-               if (targetCommand.standardIn is null) { throw new Exception("Target child has stdin not set;"); }
-               while (!targetCommand.standardIn!.CanWrite)
+               ReadByte = output.ReadByte();
+               if (ReadByte == -1) { break; }
+               if (targetCommand is not null)
                {
-                  await Task.Delay(10);
+                  if (targetCommand.standardIn is null) { throw new Exception("Target child has stdin not set;"); }
+                  while (!targetCommand.standardIn!.CanWrite)
+                  {
+                     await Task.Delay(10);
+                  }
+                  targetCommand.standardIn?.WriteByte((byte)ReadByte);
                }
-               targetCommand.standardIn?.WriteByte((byte)ReadByte);
+               else if (standardOut is not null)
+               {
+                  standardOut.WriteByte((byte)ReadByte);
+               }
+               else
+               {
+                  Console.Write((char)ReadByte);
+               }
+               lastByte = ReadByte;
             }
-            else if (standardOut is not null)
-            {
-               standardOut.WriteByte((byte)ReadByte);
-            }
-            else
-            {
-               Console.Write((char)ReadByte);
-            }
-            lastByte = ReadByte;
-         }
-      });
+         });
       if (lastByte != 10)
       {
          if (standardOut is null) { Console.Write('\n'); }
@@ -143,6 +148,7 @@ public class BaseCommand
       }
       //todo: There should be some shared locking here.
       targetCommand?.standardIn?.Seek(0, 0);
+      targetCommand?.writingToInput.Release();
       await Task.Delay(250); //give everything time to read last bytes.
       targetCommand?.standardIn?.Close();
       output.Close();
