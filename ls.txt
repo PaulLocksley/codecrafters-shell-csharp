@@ -1,0 +1,11 @@
+bin
+codecrafters-shell.csproj
+codecrafters-shell.sln
+codecrafters.yml
+ls.txt
+obj
+README.md
+sadfljk
+src
+tmp.txt
+your_program.sh

@@ -30,10 +30,17 @@ while (true)
         _ => new RunExe(parsedCommand),
     };
     var taskList = new List<Task>();
+    var parent_command = userCommand;
     while (userCommand is not null)
     {
         taskList.Add(userCommand.Run());
         userCommand = userCommand.targetCommand;
     }
     await Task.WhenAny(taskList.Last(), Task.WhenAll(taskList));
+    userCommand = parent_command;
+    while (userCommand is not null)
+    {
+        userCommand.CloseFiles();
+        userCommand = userCommand.targetCommand;
+    }
 }

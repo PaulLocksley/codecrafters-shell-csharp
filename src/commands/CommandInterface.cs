@@ -9,7 +9,7 @@ public class BaseCommand
 {
    public UserCommand UserCommandInput;
    public Stream? standardOut;
-   public Queue<Byte> standardIn = new Queue<byte>();
+   public Queue<Byte>? standardIn;
    public bool standardInClosed = false;
    public Stream? StandardError;
    public BaseCommand? targetCommand = null;
@@ -21,6 +21,10 @@ public class BaseCommand
    public BaseCommand(UserCommand command, BaseCommand? sourceCommand = null)
    {
       UserCommandInput = command;
+      if (sourceCommand is not null)
+      {
+         standardIn = new Queue<byte>();
+      }
       if (UserCommandInput.stdout is not null)
       {
          if (UserCommandInput.stdout == "*!)@")
@@ -112,6 +116,7 @@ public class BaseCommand
       int lastByte = 10;
       await Task.Run(async () =>
          {
+            await Task.Delay(5);
             while (output.CanRead)
             {
                ReadByte = output.ReadByte();
@@ -137,9 +142,9 @@ public class BaseCommand
          if (standardOut is null) { Console.Write('\n'); }
          else { standardOut.WriteByte((byte)'\n'); }
       }
-      await Task.Delay(25); //give everything time to read last bytes.
       if (targetCommand is not null)
          targetCommand.standardInClosed = true;
+      standardOut?.Flush();
       output.Close();
    }
 
