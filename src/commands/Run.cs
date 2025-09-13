@@ -61,6 +61,7 @@ public class RunExe : BaseCommand
         {
             WriteToStdOut($"{command}: command not found\n");
         }
+        CloseFiles();
     }
 
 }

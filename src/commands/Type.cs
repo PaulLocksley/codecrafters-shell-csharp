@@ -33,6 +33,8 @@ public class Type : BaseCommand
                 WriteToStdOut($"{command}: not found\n");
             }
         }
+        CloseFiles();
+
         return Task.CompletedTask;
     }
 

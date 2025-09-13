@@ -14,6 +14,8 @@ public class Exit : BaseCommand
     public override Task Run()
     {
         Environment.Exit(returnCode);
+        CloseFiles();
         return Task.CompletedTask;
+
     }
 }

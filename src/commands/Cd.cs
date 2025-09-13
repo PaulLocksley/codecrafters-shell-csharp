@@ -24,6 +24,7 @@ public class Cd : BaseCommand
             return Task.CompletedTask;
         }
         Environment.CurrentDirectory = newDirectory.ToString();
+        CloseFiles();
         return Task.CompletedTask;
     }
 }

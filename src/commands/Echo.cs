@@ -18,6 +18,7 @@ public class Echo : BaseCommand
     public override Task Run()
     {
         WriteToStdOut(output + "\n");
+        CloseFiles();
         return Task.CompletedTask;
     }
 }

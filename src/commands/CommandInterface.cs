@@ -71,7 +71,16 @@ public class BaseCommand
    }
    public void WriteToStdOut(string output)
    {
-      if (standardOut is not null)
+      if (targetCommand is not null)
+      {
+         if (targetCommand.standardIn is null) { throw new Exception("Target child has stdin not set;"); }
+         foreach (var b in Encoding.ASCII.GetBytes(output))
+         {
+            targetCommand.standardIn?.Enqueue(b);
+            return;
+         }
+      }
+      else if (standardOut is not null)
       {
          standardOut.Write(Encoding.ASCII.GetBytes(output));
          return;
@@ -151,6 +160,8 @@ public class BaseCommand
    public void CloseFiles()
    {
       standardInClosed = true;
+      if (targetCommand is not null)
+         targetCommand.standardInClosed = true;
       StandardError?.Close();
       standardOut?.Close();
    }

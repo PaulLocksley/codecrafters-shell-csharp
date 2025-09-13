@@ -11,6 +11,7 @@ public class Pwd : BaseCommand
     public override Task Run()
     {
         WriteToStdOut(Environment.CurrentDirectory + "\n");
+        CloseFiles();
         return Task.CompletedTask;
     }
 }
