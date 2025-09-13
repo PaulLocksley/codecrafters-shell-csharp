@@ -42,7 +42,7 @@ public class RunExe : BaseCommand
                 var errTask = WriteToStdErr(task.StandardError);
                 if (standardIn is not null)
                 {
-                    while (!standardInClosed && !task.HasExited)
+                    while (!(standardInClosed && standardIn.Count == 0) && !task.HasExited)
                     {
                         if (standardIn.Count == 0)
                         {
