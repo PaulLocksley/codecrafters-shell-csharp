@@ -35,5 +35,5 @@ while (true)
         taskList.Add(userCommand.Run());
         userCommand = userCommand.targetCommand;
     }
-    await Task.WhenAll(taskList);
+    await Task.WhenAny(taskList.Last(), Task.WhenAll(taskList));
 }

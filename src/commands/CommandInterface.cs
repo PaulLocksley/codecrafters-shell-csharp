@@ -9,8 +9,8 @@ public class BaseCommand
 {
    public UserCommand UserCommandInput;
    public Stream? standardOut;
-   public Stream? standardIn;
-   public SemaphoreSlim writingToInput = new SemaphoreSlim(1);
+   public Queue<Byte> standardIn = new Queue<byte>();
+   public bool standardInClosed = false;
    public Stream? StandardError;
    public BaseCommand? targetCommand = null;
    public virtual Task Run()
@@ -21,7 +21,6 @@ public class BaseCommand
    public BaseCommand(UserCommand command, BaseCommand? sourceCommand = null)
    {
       UserCommandInput = command;
-      standardIn = sourceCommand?.standardOut;
       if (UserCommandInput.stdout is not null)
       {
          if (UserCommandInput.stdout == "*!)@")
@@ -111,10 +110,6 @@ public class BaseCommand
       var output = streamReader.BaseStream;
       int ReadByte = -1;
       int lastByte = 10;
-      if (targetCommand is not null)
-      {
-         await targetCommand.writingToInput.WaitAsync();
-      }
       await Task.Run(async () =>
          {
             while (output.CanRead)
@@ -124,11 +119,7 @@ public class BaseCommand
                if (targetCommand is not null)
                {
                   if (targetCommand.standardIn is null) { throw new Exception("Target child has stdin not set;"); }
-                  while (!targetCommand.standardIn!.CanWrite)
-                  {
-                     await Task.Delay(10);
-                  }
-                  targetCommand.standardIn?.WriteByte((byte)ReadByte);
+                  targetCommand.standardIn?.Enqueue((byte)ReadByte);
                }
                else if (standardOut is not null)
                {
@@ -146,17 +137,15 @@ public class BaseCommand
          if (standardOut is null) { Console.Write('\n'); }
          else { standardOut.WriteByte((byte)'\n'); }
       }
-      //todo: There should be some shared locking here.
-      targetCommand?.standardIn?.Seek(0, 0);
-      targetCommand?.writingToInput.Release();
-      await Task.Delay(250); //give everything time to read last bytes.
-      targetCommand?.standardIn?.Close();
+      await Task.Delay(25); //give everything time to read last bytes.
+      if (targetCommand is not null)
+         targetCommand.standardInClosed = true;
       output.Close();
    }
 
    public void CloseFiles()
    {
-      standardIn?.Close();
+      standardInClosed = true;
       StandardError?.Close();
       standardOut?.Close();
    }

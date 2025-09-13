@@ -42,10 +42,17 @@ public class RunExe : BaseCommand
                 var errTask = WriteToStdErr(task.StandardError);
                 if (standardIn is not null)
                 {
-                    await writingToInput.WaitAsync();
-                    await standardIn.CopyToAsync(task.StandardInput.BaseStream);
+                    while (!standardInClosed && !task.HasExited)
+                    {
+                        if (standardIn.Count == 0)
+                        {
+                            await Task.Delay(25);
+                            continue;
+                        }
+                        task.StandardInput.BaseStream.WriteByte(standardIn.Dequeue());
+                    }
                     task.StandardInput.Close();
-                    writingToInput.Release();
+
                 }
                 await Task.WhenAll(task.WaitForExitAsync(), outTask, errTask);
             }
