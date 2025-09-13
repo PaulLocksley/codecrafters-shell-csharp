@@ -42,14 +42,16 @@ public class RunExe : BaseCommand
                 var errTask = WriteToStdErr(task.StandardError);
                 if (standardIn is not null)
                 {
-                    while (!(standardInClosed && standardIn.Count == 0) && !task.HasExited)
+                    while (!task.HasExited)
                     {
+                        if (standardIn.Count == 0 && standardInClosed) { break; }
                         if (standardIn.Count == 0)
                         {
                             await Task.Delay(25);
                             continue;
                         }
                         task.StandardInput.BaseStream.WriteByte(standardIn.Dequeue());
+
                     }
                     task.StandardInput.Close();
 

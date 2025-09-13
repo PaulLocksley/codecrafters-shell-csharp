@@ -77,8 +77,8 @@ public class BaseCommand
          foreach (var b in Encoding.ASCII.GetBytes(output))
          {
             targetCommand.standardIn?.Enqueue(b);
-            return;
          }
+         return;
       }
       else if (standardOut is not null)
       {
