@@ -8,20 +8,25 @@ while (true)
     Console.Write("$ ");
     var command = InputController.CollectInput();
     var parsedCommand = new Parser().ParseCommand(command ?? string.Empty);
+    // var c = parsedCommand;
+    // while (c is not null)
+    // {
+    //     Console.WriteLine($"{c.Command}, {string.Join(" ", c.Args)}");
+    // }
     if (parsedCommand is null)
     {
         Console.WriteLine($"{command}: command not found");
         continue;
     }
 
-    BaseCommand? userCommand = parsedCommand.Value.Command switch
+    BaseCommand? userCommand = parsedCommand.Command switch
     {
-        Command.Exit => new Exit(parsedCommand.Value),
-        Command.Echo => new Echo(parsedCommand.Value),
-        Command.Type => new Type(parsedCommand.Value),
-        Command.Pwd => new Pwd(parsedCommand.Value),
-        Command.Cd => new Cd(parsedCommand.Value),
-        _ => new RunExe(parsedCommand.Value),
+        Command.Exit => new Exit(parsedCommand),
+        Command.Echo => new Echo(parsedCommand),
+        Command.Type => new Type(parsedCommand),
+        Command.Pwd => new Pwd(parsedCommand),
+        Command.Cd => new Cd(parsedCommand),
+        _ => new RunExe(parsedCommand),
     };
 
     await userCommand.Run();

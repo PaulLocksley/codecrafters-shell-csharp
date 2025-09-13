@@ -80,13 +80,6 @@ public partial class InputController
                     Console.Write('\n');
                     Console.WriteLine(string.Join("  ", candidateList));
                     Console.Write($"$ {input.Aggregate("", (x, y) => x + y)}{currentWord}");
-                    //list of args ie:
-                    //paull@pauls-gaming-pc:~/proj/tmp/codecrafters/codecrafters-shell-csharp$ code
-                    // code             code.cmd         codecrafters     code-tunnel.exe
-                    // paull@pauls-gaming-pc:~/proj/tmp/codecrafters/codecrafters-shell-csharp$ code
-                    // code             code.cmd         codecrafters     code-tunnel.exe
-                    // paull@pauls-gaming-pc:~/proj/tmp/codecrafters/codecrafters-shell-csharp$ code
-                    // code             code.cmd         codecrafters     code-tunnel.exe
                 }
                 getBelledKid = false;
                 continue;

@@ -25,6 +25,10 @@ public class RunExe : BaseCommand
         {
             using (Process task = new Process())
             {
+                if (standardIn is not null)
+                {
+                    task.StartInfo.RedirectStandardInput = true;
+                }
                 task.StartInfo.FileName = command;
                 foreach (var arg in args)
                 {
@@ -33,6 +37,7 @@ public class RunExe : BaseCommand
                 task.StartInfo.RedirectStandardOutput = true;
                 task.StartInfo.RedirectStandardError = true;
                 task.Start();
+
                 var outTask = WriteToStdOut(task.StandardOutput);
                 var errTask = WriteToStdErr(task.StandardError);
                 await Task.WhenAll(task.WaitForExitAsync(), outTask, errTask);

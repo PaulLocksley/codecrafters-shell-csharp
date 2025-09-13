@@ -10,13 +10,15 @@ public enum Command
     None,
 }
 
-public struct UserCommand(Command command,
+public class UserCommand(Command command,
                         IList<string> args,
                         string? stdin = null,
                         string? stdout = null,
                         FileMode stdoutMode = FileMode.Append,
                         string? stderr = null,
-                        FileMode stdErrMode = FileMode.Append)
+                        FileMode stdErrMode = FileMode.Append,
+                        UserCommand? targetCommand = null
+                        )
 {
     public Command Command = command;
     public IList<string> Args = args;
@@ -25,4 +27,5 @@ public struct UserCommand(Command command,
     public string? stderr = stderr;
     public FileMode stdErrMode = stdErrMode;
     public string? stdin = stdin;
+    public UserCommand? targetChild = targetCommand;
 }

@@ -58,6 +58,11 @@ public partial class Parser
         for (int i = splitingChar == ' ' ? 0 : 1; i < splitUserInput[1].Length; i++)
         {
             consideration = splitUserInput[1][i];
+            if (consideration == '|' && splitingChar == ' ')
+            {
+                returnCommand.targetChild = ParseCommand(splitUserInput[1][(i + 1)..]);
+                return returnCommand;
+            }
             //we have found the end of a word.
             if (consideration == splitingChar)
             {
