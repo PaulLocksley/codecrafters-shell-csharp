@@ -4,7 +4,7 @@ using System.Runtime.InteropServices;
 public class Pwd : BaseCommand
 {
 
-    public Pwd(UserCommand command) : base(command)
+    public Pwd(UserCommand command, BaseCommand? sourceCommand = null) : base(command, sourceCommand)
     {
     }
 

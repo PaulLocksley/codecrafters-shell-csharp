@@ -5,7 +5,7 @@ public class Type : BaseCommand
 {
     private IList<string> commandsToEvaluate;
 
-    public Type(UserCommand command) : base(command)
+    public Type(UserCommand command, BaseCommand? sourceCommand = null) : base(command, sourceCommand)
     {
         commandsToEvaluate = command.Args;
     }

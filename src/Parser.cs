@@ -60,6 +60,7 @@ public partial class Parser
             consideration = splitUserInput[1][i];
             if (consideration == '|' && splitingChar == ' ')
             {
+                returnCommand.stdout = "*!)@";
                 returnCommand.targetChild = ParseCommand(splitUserInput[1][(i + 1)..]);
                 return returnCommand;
             }

@@ -1,5 +1,6 @@
 using System.Net;
 using System.Net.Sockets;
+using System.Reflection;
 
 var InputController = new InputController();
 // Uncomment this line to pass the first stage
@@ -28,7 +29,11 @@ while (true)
         Command.Cd => new Cd(parsedCommand),
         _ => new RunExe(parsedCommand),
     };
-
-    await userCommand.Run();
-    userCommand.CloseFiles();
+    var taskList = new List<Task>();
+    while (userCommand is not null)
+    {
+        taskList.Add(userCommand.Run());
+        userCommand = userCommand.targetCommand;
+    }
+    await Task.WhenAll(taskList);
 }

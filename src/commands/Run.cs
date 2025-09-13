@@ -6,7 +6,7 @@ public class RunExe : BaseCommand
 {
     private string[] commandsToEvaluate;
 
-    public RunExe(UserCommand command) : base(command)
+    public RunExe(UserCommand command, BaseCommand? sourceCommand = null) : base(command, sourceCommand)
     {
         commandsToEvaluate = command.Args.ToArray();
     }
@@ -40,6 +40,11 @@ public class RunExe : BaseCommand
 
                 var outTask = WriteToStdOut(task.StandardOutput);
                 var errTask = WriteToStdErr(task.StandardError);
+                if (standardIn is not null)
+                {
+                    await standardIn.CopyToAsync(task.StandardInput.BaseStream);
+                    task.StandardInput.Close();
+                }
                 await Task.WhenAll(task.WaitForExitAsync(), outTask, errTask);
             }
         }

@@ -1,6 +1,8 @@
 ﻿
 using System.ComponentModel.DataAnnotations;
+using System.Reflection;
 using System.Runtime.InteropServices.Marshalling;
+using System.Runtime.Serialization;
 using System.Text;
 
 public class BaseCommand
@@ -21,14 +23,21 @@ public class BaseCommand
       standardIn = sourceCommand?.standardOut;
       if (UserCommandInput.stdout is not null)
       {
-         var output_file = Path.GetFullPath(UserCommandInput.stdout);
-         if (!File.Exists(output_file))
+         if (UserCommandInput.stdout == "*!)@")
          {
-            standardOut = File.Create(output_file);
+            standardOut = new MemoryStream();
          }
          else
          {
-            standardOut = File.Open(output_file, UserCommandInput.stdoutMode, FileAccess.Write);
+            var output_file = Path.GetFullPath(UserCommandInput.stdout);
+            if (!File.Exists(output_file))
+            {
+               standardOut = File.Create(output_file);
+            }
+            else
+            {
+               standardOut = File.Open(output_file, UserCommandInput.stdoutMode, FileAccess.Write);
+            }
          }
       }
       if (UserCommandInput.stderr is not null)
@@ -43,21 +52,16 @@ public class BaseCommand
             StandardError = File.Open(error_file, UserCommandInput.stdErrMode, FileAccess.Write);
          }
       }
-      if (UserCommandInput.stdin is not null)
-      {
-         var input_file = Path.GetFullPath(UserCommandInput.stdin);
-         standardIn = File.OpenRead(input_file);
-      }
       if (UserCommandInput.targetChild is not null)
       {
          targetCommand = UserCommandInput.targetChild.Command switch
          {
-            Command.Exit => new Exit(UserCommandInput.targetChild),
-            Command.Echo => new Echo(UserCommandInput.targetChild),
-            Command.Type => new Type(UserCommandInput.targetChild),
-            Command.Pwd => new Pwd(UserCommandInput.targetChild),
-            Command.Cd => new Cd(UserCommandInput.targetChild),
-            _ => new RunExe(UserCommandInput.targetChild),
+            Command.Exit => new Exit(UserCommandInput.targetChild, this),
+            Command.Echo => new Echo(UserCommandInput.targetChild, this),
+            Command.Type => new Type(UserCommandInput.targetChild, this),
+            Command.Pwd => new Pwd(UserCommandInput.targetChild, this),
+            Command.Cd => new Cd(UserCommandInput.targetChild, this),
+            _ => new RunExe(UserCommandInput.targetChild, this),
          };
       }
    }
@@ -106,7 +110,7 @@ public class BaseCommand
       var output = streamReader.BaseStream;
       int ReadByte = -1;
       int lastByte = 10;
-      await Task.Run(() =>
+      await Task.Run(async () =>
       {
          while (output.CanRead)
          {
@@ -114,6 +118,11 @@ public class BaseCommand
             if (ReadByte == -1) { break; }
             if (targetCommand is not null)
             {
+               if (targetCommand.standardIn is null) { throw new Exception("Target child has stdin not set;"); }
+               while (!targetCommand.standardIn!.CanWrite)
+               {
+                  await Task.Delay(10);
+               }
                targetCommand.standardIn?.WriteByte((byte)ReadByte);
             }
             else if (standardOut is not null)
@@ -132,6 +141,10 @@ public class BaseCommand
          if (standardOut is null) { Console.Write('\n'); }
          else { standardOut.WriteByte((byte)'\n'); }
       }
+      //todo: There should be some shared locking here.
+      targetCommand?.standardIn?.Seek(0, 0);
+      await Task.Delay(250); //give everything time to read last bytes.
+      targetCommand?.standardIn?.Close();
       output.Close();
    }
 

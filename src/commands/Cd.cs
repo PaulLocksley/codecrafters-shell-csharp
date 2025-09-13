@@ -3,7 +3,7 @@ public class Cd : BaseCommand
 {
     private string newDirectory = string.Empty;
 
-    public Cd(UserCommand command) : base(command)
+    public Cd(UserCommand command, BaseCommand? sourceCommand = null) : base(command, sourceCommand)
     {
         if (command.Args.Count != 1)
         {

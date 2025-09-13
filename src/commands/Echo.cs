@@ -5,7 +5,7 @@ public class Echo : BaseCommand
 {
     private string output = string.Empty;
 
-    public Echo(UserCommand command) : base(command)
+    public Echo(UserCommand command, BaseCommand? sourceCommand = null) : base(command, sourceCommand)
     {
         if (command.Args.Count == 0)
         {
