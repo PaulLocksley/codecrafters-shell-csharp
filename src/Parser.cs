@@ -26,8 +26,7 @@ public partial class Parser
             return null;
         }
         TextInfo textInfo = CultureInfo.CurrentCulture.TextInfo;
-        userInput.TrimStart();
-        var splitUserInput = userInput.Split(' ', 2);
+        var splitUserInput = userInput.TrimStart().Split(' ', 2);
         if (splitUserInput.Length != 2) { splitUserInput = new string[] { splitUserInput[0], "" }; }
         var tmp = new StringBuilder();
         string tmp_word;
