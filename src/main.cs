@@ -13,6 +13,7 @@ while (true)
     // while (c is not null)
     // {
     //     Console.WriteLine($"{c.Command}, {string.Join(" ", c.Args)}");
+    //     c = c.targetChild;
     // }
     if (parsedCommand is null)
     {

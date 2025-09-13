@@ -61,6 +61,7 @@ public partial class Parser
             {
                 returnCommand.stdout = "*!)@";
                 returnCommand.targetChild = ParseCommand(splitUserInput[1][(i + 1)..]);
+                //Console.WriteLine($"{returnCommand.Command} Returning with child {returnCommand.targetChild.Command}");
                 return returnCommand;
             }
             //we have found the end of a word.
