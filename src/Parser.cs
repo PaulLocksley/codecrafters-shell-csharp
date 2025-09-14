@@ -57,6 +57,7 @@ public partial class Parser
         for (int i = splitingChar == ' ' ? 0 : 1; i < splitUserInput[1].Length; i++)
         {
             consideration = splitUserInput[1][i];
+            //Console.WriteLine($"Consideration is: {consideration}, split char is {splitingChar}");
             if (consideration == '|' && splitingChar == ' ')
             {
                 returnCommand.stdout = "*!)@";
@@ -94,6 +95,13 @@ public partial class Parser
                         nextArgIsErr = true;
                     if (tmp_word.Contains(">>"))
                         isAppending = true;
+                    //fast forward to next split character
+                    while (i < splitUserInput[1].Length && _splitChars.Contains(splitUserInput[1][i]))
+                    {
+                        i++;
+                    }
+                    i--;
+                    splitingChar = splitUserInput[1][i];
                     continue;
                 }
                 if (nextArgIsIn || nextArgIsErr || nextArgIsOut)
@@ -161,6 +169,7 @@ public partial class Parser
         if (nextArgIsOut)
         {
             command.stdout = word;
+            Console.WriteLine($"Setting output to:  {word}");
             command.stdoutMode = isAppending ? FileMode.Append : FileMode.Create;
         }
         if (nextArgIsErr)
