@@ -23,40 +23,49 @@ public class RunExe : BaseCommand
         var args = commandsToEvaluate[1..];
         if (Type.TryFindExe(command, out string filePath))
         {
-            using (Process task = new Process())
+            try
             {
-                if (standardIn is not null)
+                using (Process task = new Process())
                 {
-                    task.StartInfo.RedirectStandardInput = true;
-                }
-                task.StartInfo.FileName = command;
-                foreach (var arg in args)
-                {
-                    task.StartInfo.ArgumentList.Add(arg);
-                }
-                task.StartInfo.RedirectStandardOutput = true;
-                task.StartInfo.RedirectStandardError = true;
-                task.Start();
-
-                var outTask = WriteToStdOut(task.StandardOutput);
-                var errTask = WriteToStdErr(task.StandardError);
-                if (standardIn is not null)
-                {
-                    while (!task.HasExited)
+                    if (standardIn is not null)
                     {
-                        if (standardIn.Count == 0 && standardInClosed) { break; }
-                        if (standardIn.Count == 0)
-                        {
-                            await Task.Delay(25);
-                            continue;
-                        }
-                        task.StandardInput.BaseStream.WriteByte(standardIn.Dequeue());
-
+                        task.StartInfo.RedirectStandardInput = true;
                     }
-                    task.StandardInput.Close();
+                    task.StartInfo.FileName = command;
+                    foreach (var arg in args)
+                    {
+                        task.StartInfo.ArgumentList.Add(arg);
+                    }
+                    task.StartInfo.RedirectStandardOutput = true;
+                    task.StartInfo.RedirectStandardError = true;
+                    task.Start();
 
+                    var outTask = WriteToStdOut(task.StandardOutput);
+                    var errTask = WriteToStdErr(task.StandardError);
+                    if (standardIn is not null)
+                    {
+                        while (!task.HasExited)
+                        {
+                            if (standardIn.Count == 0 && standardInClosed) { break; }
+                            if (standardIn.Count == 0)
+                            {
+                                //todo: Something around the lifetimes of closing processes.
+                                //removing the delay allows for some to work but not others. 
+                                //look at global quit logic.
+                                await Task.Delay(25);
+                                continue;
+                            }
+                            task.StandardInput.BaseStream.WriteByte(standardIn.Dequeue());
+
+                        }
+                        task.StandardInput.Close();
+                    }
+                    await Task.WhenAll(task.WaitForExitAsync(), outTask, errTask);
                 }
-                await Task.WhenAll(task.WaitForExitAsync(), outTask, errTask);
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine(e);
             }
         }
         else

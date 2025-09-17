@@ -8,6 +8,7 @@ while (true)
 {
     Console.Write("$ ");
     var command = InputController.CollectInput();
+    //Console.WriteLine($"Collected input is '{command}'");
     var parsedCommand = new Parser().ParseCommand(command ?? string.Empty);
     // var c = parsedCommand;
     // while (c is not null)
