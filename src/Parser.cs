@@ -169,7 +169,7 @@ public partial class Parser
         if (nextArgIsOut)
         {
             command.stdout = word;
-            Console.WriteLine($"Setting output to:  {word}");
+            //Console.WriteLine($"Setting output to:  {word}");
             command.stdoutMode = isAppending ? FileMode.Append : FileMode.Create;
         }
         if (nextArgIsErr)
