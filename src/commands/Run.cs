@@ -74,7 +74,10 @@ public class RunExe : BaseCommand
             {
                 WriteToStdOut($"{command}: command not found\n");
             }
-            CloseFiles();
+            standardInClosed = true;
+            if (targetCommand is not null)
+                targetCommand.standardInClosed = true;
+            Console.WriteLine("closed");
         });
 
     }
