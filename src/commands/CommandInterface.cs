@@ -125,6 +125,7 @@ public class BaseCommand
       int lastByte = 10;
       await Task.Run(async () =>
          {
+            Console.WriteLine($"Starting output stream for {UserCommandInput.Args[0]}");
             await Task.Delay(5);
             while (output.CanRead)
             {
