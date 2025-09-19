@@ -4,17 +4,19 @@ public class utils()
 
     public static async Task AnyFaultedOrAllDone(IEnumerable<Task> tasks)
     {
-        foreach (var task in tasks)
+        while (true)
         {
-            if (task.IsFaulted)
+            foreach (var task in tasks)
             {
-                Console.WriteLine(task.Exception);
-                return;
+                if (task.IsFaulted)
+                {
+                    Console.WriteLine(task.Exception);
+                    return;
+                }
             }
+            if (tasks.All(x => x.IsCompleted))
+                return;
+            await Task.Delay(100);
         }
-        if (tasks.All(x => x.IsCompleted))
-            return;
-        await Task.Delay(100);
-
     }
 }
