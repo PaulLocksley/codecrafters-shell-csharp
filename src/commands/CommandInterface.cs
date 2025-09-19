@@ -125,26 +125,34 @@ public class BaseCommand
       int lastByte = 10;
       await Task.Run(async () =>
          {
-            Console.WriteLine($"Starting output stream for {UserCommandInput.Args[0]}");
-            await Task.Delay(5);
-            while (output.CanRead)
+            try
             {
-               ReadByte = output.ReadByte();
-               if (ReadByte == -1) { break; }
-               if (targetCommand is not null)
+
+               Console.WriteLine($"Starting output stream for {UserCommandInput.Args[0]}");
+               await Task.Delay(5);
+               while (output.CanRead)
                {
-                  if (targetCommand.standardIn is null) { throw new Exception("Target child has stdin not set;"); }
-                  targetCommand.standardIn?.Enqueue((byte)ReadByte);
+                  ReadByte = output.ReadByte();
+                  if (ReadByte == -1) { break; }
+                  if (targetCommand is not null)
+                  {
+                     if (targetCommand.standardIn is null) { throw new Exception("Target child has stdin not set;"); }
+                     targetCommand.standardIn?.Enqueue((byte)ReadByte);
+                  }
+                  else if (standardOut is not null)
+                  {
+                     standardOut.WriteByte((byte)ReadByte);
+                  }
+                  else
+                  {
+                     Console.Write((char)ReadByte);
+                  }
+                  lastByte = ReadByte;
                }
-               else if (standardOut is not null)
-               {
-                  standardOut.WriteByte((byte)ReadByte);
-               }
-               else
-               {
-                  Console.Write((char)ReadByte);
-               }
-               lastByte = ReadByte;
+            }
+            catch (Exception e)
+            {
+               Console.WriteLine($"Ecception {e} on command {UserCommandInput.Args[0]}");
             }
          });
       if (lastByte != 10)
