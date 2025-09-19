@@ -124,45 +124,42 @@ public class BaseCommand
       int ReadByte = -1;
       int lastByte = 10;
       int countaa = 0;
-      await Task.Run(async () =>
-         {
-            try
-            {
+      try
+      {
 
-               Task.Delay(100).Wait();
-               Console.WriteLine($"Starting output stream for {UserCommandInput.Args[0]}");
-               while (output.CanRead)
-               {
-                  ReadByte = output.ReadByte();
-                  if (ReadByte == -1)
-                  {
-                     if (countaa > 10)
-                        break;
-                     countaa++;
-                     Console.WriteLine("eos");
-                     Task.Delay(10).Wait();
-                  }
-                  if (targetCommand is not null)
-                  {
-                     if (targetCommand.standardIn is null) { throw new Exception("Target child has stdin not set;"); }
-                     targetCommand.standardIn?.Enqueue((byte)ReadByte);
-                  }
-                  else if (standardOut is not null)
-                  {
-                     standardOut.WriteByte((byte)ReadByte);
-                  }
-                  else
-                  {
-                     Console.Write((char)ReadByte);
-                  }
-                  lastByte = ReadByte;
-               }
-            }
-            catch (Exception e)
+         Task.Delay(100).Wait();
+         Console.WriteLine($"Starting output stream for {UserCommandInput.Args[0]}");
+         while (output.CanRead)
+         {
+            ReadByte = output.ReadByte();
+            if (ReadByte == -1)
             {
-               Console.WriteLine($"Ecception {e} on command {UserCommandInput.Args[0]}");
+               if (countaa > 10)
+                  break;
+               countaa++;
+               Console.WriteLine("eos");
+               Task.Delay(10).Wait();
             }
-         });
+            if (targetCommand is not null)
+            {
+               if (targetCommand.standardIn is null) { throw new Exception("Target child has stdin not set;"); }
+               targetCommand.standardIn?.Enqueue((byte)ReadByte);
+            }
+            else if (standardOut is not null)
+            {
+               standardOut.WriteByte((byte)ReadByte);
+            }
+            else
+            {
+               Console.Write((char)ReadByte);
+            }
+            lastByte = ReadByte;
+         }
+      }
+      catch (Exception e)
+      {
+         Console.WriteLine($"Ecception {e} on command {UserCommandInput.Args[0]}");
+      }
       Console.WriteLine($"Done on {UserCommandInput.Args[0]}");
       if (lastByte != 10)
       {
