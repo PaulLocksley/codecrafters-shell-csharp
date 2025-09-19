@@ -42,7 +42,7 @@ try
             userCommand = userCommand.targetCommand;
         }
 
-        Task.WhenAny(Task.WhenAll(taskList)).Wait();//,taskList.Last() ).Wait();
+        await Task.WhenAny(Task.WhenAll(taskList), taskList.Last());
         userCommand = parent_command;
         while (userCommand is not null)
         { //this can be deleted now, but I think I'm leaving it in for safety.

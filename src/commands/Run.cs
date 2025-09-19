@@ -11,68 +11,71 @@ public class RunExe : BaseCommand
         commandsToEvaluate = command.Args.ToArray();
     }
 
-    public override async Task Run()
+    public override Task Run()
     {
         if (commandsToEvaluate.Length == 0)
         {
             WriteToStdOut("\n");
-            return;
+            return Task.CompletedTask;
         }
-
-        var command = commandsToEvaluate[0];
-        var args = commandsToEvaluate[1..];
-        if (Type.TryFindExe(command, out string filePath))
+        return Task.Run(async () =>
         {
-            try
+            var command = commandsToEvaluate[0];
+            var args = commandsToEvaluate[1..];
+            if (Type.TryFindExe(command, out string filePath))
             {
-                using (Process task = new Process())
+                try
                 {
-                    if (standardIn is not null)
+                    using (Process task = new Process())
                     {
-                        task.StartInfo.RedirectStandardInput = true;
-                    }
-                    task.StartInfo.FileName = command;
-                    foreach (var arg in args)
-                    {
-                        task.StartInfo.ArgumentList.Add(arg);
-                    }
-                    task.StartInfo.RedirectStandardOutput = true;
-                    task.StartInfo.RedirectStandardError = true;
-                    task.Start();
-
-                    var outTask = WriteToStdOut(task.StandardOutput);
-                    var errTask = WriteToStdErr(task.StandardError);
-                    if (standardIn is not null)
-                    {
-                        while (!task.HasExited)
+                        if (standardIn is not null)
                         {
-                            if (standardIn.Count == 0 && standardInClosed) { break; }
-                            if (standardIn.Count == 0)
-                            {
-                                //todo: Something around the lifetimes of closing processes.
-                                //removing the delay allows for some to work but not others. 
-                                //look at global quit logic.
-                                await Task.Delay(25);
-                                continue;
-                            }
-                            task.StandardInput.BaseStream.WriteByte(standardIn.Dequeue());
-
+                            task.StartInfo.RedirectStandardInput = true;
                         }
-                        task.StandardInput.Close();
+                        task.StartInfo.FileName = command;
+                        foreach (var arg in args)
+                        {
+                            task.StartInfo.ArgumentList.Add(arg);
+                        }
+                        task.StartInfo.RedirectStandardOutput = true;
+                        task.StartInfo.RedirectStandardError = true;
+                        task.Start();
+
+                        var outTask = WriteToStdOut(task.StandardOutput);
+                        var errTask = WriteToStdErr(task.StandardError);
+                        if (standardIn is not null)
+                        {
+                            while (!task.HasExited)
+                            {
+                                if (standardIn.Count == 0 && standardInClosed) { break; }
+                                if (standardIn.Count == 0)
+                                {
+                                    //todo: Something around the lifetimes of closing processes.
+                                    //removing the delay allows for some to work but not others. 
+                                    //look at global quit logic.
+                                    await Task.Delay(25);
+                                    continue;
+                                }
+                                task.StandardInput.BaseStream.WriteByte(standardIn.Dequeue());
+
+                            }
+                            task.StandardInput.Close();
+                        }
+                        await Task.WhenAll(task.WaitForExitAsync(), outTask, errTask);
                     }
-                    await Task.WhenAll(task.WaitForExitAsync(), outTask, errTask);
+
+                }
+                catch (Exception e)
+                {
+                    Console.WriteLine(e);
                 }
             }
-            catch (Exception e)
+            else
             {
-                Console.WriteLine(e);
+                WriteToStdOut($"{command}: command not found\n");
             }
-        }
-        else
-        {
-            WriteToStdOut($"{command}: command not found\n");
-        }
-        CloseFiles();
-    }
+            CloseFiles();
+        });
 
+    }
 }
