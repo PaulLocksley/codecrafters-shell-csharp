@@ -47,6 +47,7 @@ public class RunExe : BaseCommand
                         {
                             while (!task.HasExited)
                             {
+                                Console.WriteLine($"sick task running brah {command}");
                                 if (standardIn.Count == 0 && standardInClosed) { break; }
                                 if (standardIn.Count == 0)
                                 {
