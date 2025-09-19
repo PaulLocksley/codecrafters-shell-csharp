@@ -118,7 +118,7 @@ public class BaseCommand
       });
       output.Close();
    }
-   public async Task WriteToStdOut(StreamReader streamReader)
+   public Task WriteToStdOut(StreamReader streamReader)
    {
       var output = streamReader.BaseStream;
       int ReadByte = -1;
@@ -154,6 +154,7 @@ public class BaseCommand
          targetCommand.standardInClosed = true;
       standardOut?.Flush();
       output.Close();
+      return Task.CompletedTask;
    }
 
    public void CloseFiles()
