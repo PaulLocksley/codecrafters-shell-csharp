@@ -41,6 +41,16 @@ try
             taskList.Add(userCommand.Run());
             userCommand = userCommand.targetCommand;
         }
+        foreach (var task in taskList)
+        {
+            task.ContinueWith(t =>
+            {
+                if (t.IsFaulted)
+                    Console.WriteLine($"Task failed: {t.Exception?.Message}");
+                else if (t.IsCompleted)
+                    Console.WriteLine($"Task completed successfully.");
+            });
+        }
 
 
         Task.WhenAny(taskList.Last(), Task.WhenAll(taskList)).Wait();
