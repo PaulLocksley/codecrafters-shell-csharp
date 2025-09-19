@@ -44,12 +44,12 @@ try
             userCommand = userCommand.targetCommand;
         }
         if (command?.Contains('|') ?? false)
-            Task.Delay(15000).Wait();
+            Task.Delay(25000).Wait();
         await Task.WhenAny(utils.AnyFaultedOrAllDone(taskList, cts.Token), Task.WhenAll(taskList), taskList.Last());
         userCommand = parent_command;
         cts.Cancel();
         while (userCommand is not null)
-        { //this can be deleted now, but I think I'm leaving it in for safety.
+        {
             userCommand.CloseFiles();
             userCommand = userCommand.targetCommand;
         }
