@@ -11,7 +11,7 @@ try
     {
         Console.Write("$ ");
         var command = InputController.CollectInput();
-
+        CancellationTokenSource cts = new();
         Console.WriteLine($"Collected input is '{command}'");
         var parsedCommand = new Parser().ParseCommand(command ?? string.Empty);
         var c = parsedCommand;
@@ -45,8 +45,9 @@ try
         }
         if (command?.Contains('|') ?? false)
             Task.Delay(150).Wait();
-        await Task.WhenAny(utils.AnyFaultedOrAllDone(taskList), Task.WhenAll(taskList), taskList.Last());
+        await Task.WhenAny(utils.AnyFaultedOrAllDone(taskList, cts.Token), Task.WhenAll(taskList), taskList.Last());
         userCommand = parent_command;
+        cts.Cancel();
         while (userCommand is not null)
         { //this can be deleted now, but I think I'm leaving it in for safety.
             userCommand.CloseFiles();

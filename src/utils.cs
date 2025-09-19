@@ -2,9 +2,9 @@
 public class utils()
 {
 
-    public static async Task AnyFaultedOrAllDone(IEnumerable<Task> tasks)
+    public static async Task AnyFaultedOrAllDone(IEnumerable<Task> tasks, CancellationToken token)
     {
-        while (true)
+        while (!token.IsCancellationRequested)
         {
             foreach (var task in tasks)
             {
