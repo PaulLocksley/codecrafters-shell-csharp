@@ -124,7 +124,7 @@ public class BaseCommand
       int ReadByte = -1;
       int lastByte = 10;
 
-      Task.Delay(500).Wait();
+      Task.Delay(50).Wait();
       while (output.CanRead)
       {
          ReadByte = output.ReadByte();
