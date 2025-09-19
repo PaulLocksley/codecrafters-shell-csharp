@@ -2,61 +2,66 @@ using System.Diagnostics.CodeAnalysis;
 using System.Net;
 using System.Net.Sockets;
 using System.Reflection;
-
-try
+public class Program
 {
-    var InputController = new InputController();
-    // Uncomment this line to pass the first stage
-    while (true)
+    public static async Task Main(string[] args)
     {
-        Console.Write("$ ");
-        var command = InputController.CollectInput();
-        CancellationTokenSource cts = new();
-        //Console.WriteLine($"Collected input is '{command}'");
-        var parsedCommand = new Parser().ParseCommand(command ?? string.Empty);
-        var c = parsedCommand;
-        // while (c is not null)
-        // {
-        //     Console.WriteLine($"{c.Command}, {string.Join(" ", c.Args)}");
-        //     c = c.targetChild;
-        // }
+        try
+        {
+            var InputController = new InputController();
+            // Uncomment this line to pass the first stage
+            while (true)
+            {
+                Console.Write("$ ");
+                var command = InputController.CollectInput();
+                CancellationTokenSource cts = new();
+                //Console.WriteLine($"Collected input is '{command}'");
+                var parsedCommand = new Parser().ParseCommand(command ?? string.Empty);
+                var c = parsedCommand;
+                // while (c is not null)
+                // {
+                //     Console.WriteLine($"{c.Command}, {string.Join(" ", c.Args)}");
+                //     c = c.targetChild;
+                // }
 
-        if (parsedCommand is null)
-        {
-            Console.WriteLine($"{command}: command not found");
-            continue;
-        }
+                if (parsedCommand is null)
+                {
+                    Console.WriteLine($"{command}: command not found");
+                    continue;
+                }
 
-        BaseCommand? userCommand = parsedCommand.Command switch
-        {
-            Command.Exit => new Exit(parsedCommand),
-            Command.Echo => new Echo(parsedCommand),
-            Command.Type => new Type(parsedCommand),
-            Command.Pwd => new Pwd(parsedCommand),
-            Command.Cd => new Cd(parsedCommand),
-            _ => new RunExe(parsedCommand),
-        };
-        var taskList = new List<Task>();
-        var parent_command = userCommand;
-        while (userCommand is not null)
-        {
-            taskList.Add(userCommand.Run());
-            userCommand = userCommand.targetCommand;
-        }
-        if (command?.Contains('|') ?? false)
-            Task.Delay(25000).Wait();
-        await Task.WhenAny(utils.AnyFaultedOrAllDone(taskList, cts.Token), Task.WhenAll(taskList), taskList.Last());
-        userCommand = parent_command;
-        cts.Cancel();
-        while (userCommand is not null)
-        {
-            userCommand.CloseFiles();
-            userCommand = userCommand.targetCommand;
-        }
+                BaseCommand? userCommand = parsedCommand.Command switch
+                {
+                    Command.Exit => new Exit(parsedCommand),
+                    Command.Echo => new Echo(parsedCommand),
+                    Command.Type => new Type(parsedCommand),
+                    Command.Pwd => new Pwd(parsedCommand),
+                    Command.Cd => new Cd(parsedCommand),
+                    _ => new RunExe(parsedCommand),
+                };
+                var taskList = new List<Task>();
+                var parent_command = userCommand;
+                while (userCommand is not null)
+                {
+                    taskList.Add(userCommand.Run());
+                    userCommand = userCommand.targetCommand;
+                }
+                if (command?.Contains('|') ?? false)
+                    await Task.Delay(25000);
+                await Task.WhenAny(utils.AnyFaultedOrAllDone(taskList, cts.Token), Task.WhenAll(taskList), taskList.Last());
+                userCommand = parent_command;
+                cts.Cancel();
+                while (userCommand is not null)
+                {
+                    userCommand.CloseFiles();
+                    userCommand = userCommand.targetCommand;
+                }
 
+            }
+        }
+        catch (Exception e)
+        {
+            Console.WriteLine($"Crashed with {e}");
+        }
     }
-}
-catch (Exception e)
-{
-    Console.WriteLine($"Crashed with {e}");
 }
