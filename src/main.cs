@@ -38,11 +38,15 @@ while (true)
         taskList.Add(userCommand.Run());
         userCommand = userCommand.targetCommand;
     }
+    Console.WriteLine("submitted");
     await Task.WhenAny(taskList.Last(), Task.WhenAll(taskList));
+    Console.WriteLine("done");
     userCommand = parent_command;
     while (userCommand is not null)
     { //this can be deleted now, but I think I'm leaving it in for safety.
         userCommand.CloseFiles();
         userCommand = userCommand.targetCommand;
     }
+
+    Console.WriteLine("closed");
 }
