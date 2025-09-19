@@ -11,14 +11,14 @@ try
     {
         Console.Write("$ ");
         var command = InputController.CollectInput();
-        Console.WriteLine($"Collected input is '{command}'");
+        //Console.WriteLine($"Collected input is '{command}'");
         var parsedCommand = new Parser().ParseCommand(command ?? string.Empty);
         var c = parsedCommand;
-        while (c is not null)
-        {
-            Console.WriteLine($"{c.Command}, {string.Join(" ", c.Args)}");
-            c = c.targetChild;
-        }
+        // while (c is not null)
+        // {
+        //     Console.WriteLine($"{c.Command}, {string.Join(" ", c.Args)}");
+        //     c = c.targetChild;
+        // }
         if (parsedCommand is null)
         {
             Console.WriteLine($"{command}: command not found");
@@ -43,15 +43,7 @@ try
         }
 
 
-        Console.WriteLine("starting wait");
-        Console.WriteLine("starting wait");
-        Console.WriteLine("starting wait");
-        Console.WriteLine("starting wait");
-        Console.WriteLine("starting wait");
         Task.WhenAny(taskList.Last(), Task.WhenAll(taskList)).Wait();
-        Console.WriteLine("done");
-        Console.WriteLine("done");
-        Console.WriteLine("done");
         userCommand = parent_command;
         while (userCommand is not null)
         { //this can be deleted now, but I think I'm leaving it in for safety.
@@ -59,12 +51,9 @@ try
             userCommand = userCommand.targetCommand;
         }
 
-        Console.WriteLine("closed");
     }
 }
 catch (Exception e)
 {
     Console.WriteLine($"Crashed with {e}");
 }
-Console.WriteLine("ooooo");
-Console.WriteLine("oooo");
