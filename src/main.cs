@@ -44,7 +44,13 @@ try
 
 
         Console.WriteLine("starting wait");
+        Console.WriteLine("starting wait");
+        Console.WriteLine("starting wait");
+        Console.WriteLine("starting wait");
+        Console.WriteLine("starting wait");
         Task.WhenAny(taskList.Last(), Task.WhenAll(taskList)).Wait();
+        Console.WriteLine("done");
+        Console.WriteLine("done");
         Console.WriteLine("done");
         userCommand = parent_command;
         while (userCommand is not null)
@@ -60,3 +66,5 @@ catch (Exception e)
 {
     Console.WriteLine($"Crashed with {e}");
 }
+Console.WriteLine("ooooo");
+Console.WriteLine("oooo");
