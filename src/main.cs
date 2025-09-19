@@ -42,6 +42,7 @@ while (true)
 
 
     Task.WhenAll(taskList).Wait();
+    Console.WriteLine("waited");
     await Task.WhenAny(taskList.Last(), Task.WhenAll(taskList));
     Console.WriteLine("done");
     userCommand = parent_command;
