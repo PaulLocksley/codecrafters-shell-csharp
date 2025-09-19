@@ -39,14 +39,7 @@ while (true)
         userCommand = userCommand.targetCommand;
     }
     Console.WriteLine("submitted");
-    try
-    {
-        await Task.WhenAny(taskList.Last(), Task.WhenAll(taskList));
-    }
-    catch (Exception e)
-    {
-        Console.WriteLine(e);
-    }
+    await Task.WhenAll(taskList);
     Console.WriteLine("done");
     userCommand = parent_command;
     while (userCommand is not null)
