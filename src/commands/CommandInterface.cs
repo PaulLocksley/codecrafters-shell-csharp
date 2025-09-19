@@ -139,6 +139,7 @@ public class BaseCommand
                      if (countaa > 10)
                         break;
                      countaa++;
+                     Console.WriteLine("eos");
                      Task.Delay(10).Wait();
                   }
                   if (targetCommand is not null)
