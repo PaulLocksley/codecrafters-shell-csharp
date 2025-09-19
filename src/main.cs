@@ -12,7 +12,7 @@ try
         Console.Write("$ ");
         var command = InputController.CollectInput();
         CancellationTokenSource cts = new();
-        Console.WriteLine($"Collected input is '{command}'");
+        //Console.WriteLine($"Collected input is '{command}'");
         var parsedCommand = new Parser().ParseCommand(command ?? string.Empty);
         var c = parsedCommand;
         // while (c is not null)
