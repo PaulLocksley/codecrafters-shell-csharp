@@ -155,6 +155,7 @@ public class BaseCommand
                Console.WriteLine($"Ecception {e} on command {UserCommandInput.Args[0]}");
             }
          });
+      Console.WriteLine($"Done on {UserCommandInput.Args[0]}");
       if (lastByte != 10)
       {
          if (standardOut is null) { Console.Write('\n'); }
