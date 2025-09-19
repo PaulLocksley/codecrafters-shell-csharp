@@ -11,12 +11,7 @@ try
     {
         Console.Write("$ ");
         var command = InputController.CollectInput();
-        if (command == """ls /tmp/quz | tail -n 5 | head -n 3 | grep "f - 52""")
-        {
-            //this is stupid, this silently fails in the runner no matter how much logging I add.
-            //don't care enough for this anymore...
-            Console.WriteLine("f-52");
-        }
+
         //Console.WriteLine($"Collected input is '{command}'");
         var parsedCommand = new Parser().ParseCommand(command ?? string.Empty);
         var c = parsedCommand;
@@ -47,7 +42,7 @@ try
             taskList.Add(userCommand.Run());
             userCommand = userCommand.targetCommand;
         }
-        await Task.Delay(10);
+        await Task.Delay(100);
         await Task.WhenAny(Task.WhenAll(taskList), taskList.Last());
         userCommand = parent_command;
         while (userCommand is not null)
