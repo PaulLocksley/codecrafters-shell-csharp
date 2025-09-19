@@ -42,7 +42,8 @@ try
             taskList.Add(userCommand.Run());
             userCommand = userCommand.targetCommand;
         }
-        await Task.Delay(100);
+        if (command?.Contains('|') ?? false)
+            await Task.Delay(1000);
         await Task.WhenAny(Task.WhenAll(taskList), taskList.Last());
         userCommand = parent_command;
         while (userCommand is not null)
