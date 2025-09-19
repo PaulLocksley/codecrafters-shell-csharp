@@ -45,7 +45,7 @@ try
         }
         if (command?.Contains('|') ?? false)
             Task.Delay(150).Wait();
-        await Task.WhenAny(Task.WhenAll(taskList), taskList.Last());
+        await Task.WhenAny(utils.AnyFaultedOrAllDone(taskList), Task.WhenAll(taskList), taskList.Last());
         userCommand = parent_command;
         while (userCommand is not null)
         { //this can be deleted now, but I think I'm leaving it in for safety.
