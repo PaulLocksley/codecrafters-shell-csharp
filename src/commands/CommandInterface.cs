@@ -130,7 +130,7 @@ public class BaseCommand
             {
 
                Console.WriteLine($"Starting output stream for {UserCommandInput.Args[0]}");
-               Task.Delay(5).Wait();
+               Task.Delay(100).Wait();
                while (output.CanRead)
                {
                   ReadByte = output.ReadByte();
