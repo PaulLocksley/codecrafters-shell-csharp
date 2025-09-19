@@ -127,7 +127,6 @@ public class BaseCommand
       {
 
          Task.Delay(100).Wait();
-         output.Seek(0, 0);
          Console.WriteLine($"Starting output stream for {UserCommandInput.Args[0]}");
          while (output.CanRead)
          {
