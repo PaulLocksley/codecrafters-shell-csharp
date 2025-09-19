@@ -123,17 +123,24 @@ public class BaseCommand
       var output = streamReader.BaseStream;
       int ReadByte = -1;
       int lastByte = 10;
+      int countaa = 0;
       await Task.Run(async () =>
          {
             try
             {
 
                Console.WriteLine($"Starting output stream for {UserCommandInput.Args[0]}");
-               await Task.Delay(5);
+               Task.Delay(5).Wait();
                while (output.CanRead)
                {
                   ReadByte = output.ReadByte();
-                  if (ReadByte == -1) { break; }
+                  if (ReadByte == -1)
+                  {
+                     if (countaa > 10)
+                        break;
+                     countaa++;
+                     Task.Delay(10).Wait();
+                  }
                   if (targetCommand is not null)
                   {
                      if (targetCommand.standardIn is null) { throw new Exception("Target child has stdin not set;"); }
