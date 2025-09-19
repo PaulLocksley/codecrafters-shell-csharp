@@ -123,23 +123,17 @@ public class BaseCommand
       var output = streamReader.BaseStream;
       int ReadByte = -1;
       int lastByte = 10;
-      int countaa = 0;
       try
       {
 
          Task.Delay(100).Wait();
+         output.Seek(0, 0);
          Console.WriteLine($"Starting output stream for {UserCommandInput.Args[0]}");
          while (output.CanRead)
          {
             ReadByte = output.ReadByte();
             if (ReadByte == -1)
-            {
-               if (countaa > 10)
-                  break;
-               countaa++;
-               Console.WriteLine("eos");
-               Task.Delay(10).Wait();
-            }
+               break;
             if (targetCommand is not null)
             {
                if (targetCommand.standardIn is null) { throw new Exception("Target child has stdin not set;"); }
