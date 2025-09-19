@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Net;
 using System.Net.Sockets;
 using System.Reflection;
@@ -39,6 +40,18 @@ while (true)
         userCommand = userCommand.targetCommand;
     }
     Console.WriteLine("submitted");
+    while (true)
+    {
+        foreach (var task in taskList)
+        {
+            Console.WriteLine($"{task.Status}, {task.ToString}");
+        }
+        await Task.Delay(10);
+        if (taskList.Select(x => x.IsCompleted).All(x => x))
+        {
+            break;
+        }
+    }
     await Task.WhenAll(taskList);
     Console.WriteLine("done");
     userCommand = parent_command;
