@@ -54,7 +54,7 @@ public class RunExe : BaseCommand
                                     //todo: Something around the lifetimes of closing processes.
                                     //removing the delay allows for some to work but not others. 
                                     //look at global quit logic.
-                                    await Task.Delay(25);
+                                    Task.Delay(25).Wait();
                                     continue;
                                 }
                                 task.StandardInput.BaseStream.WriteByte(standardIn.Dequeue());
