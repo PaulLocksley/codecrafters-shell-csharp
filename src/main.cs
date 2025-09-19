@@ -41,6 +41,7 @@ while (true)
     }
 
 
+    Console.WriteLine("starting wait");
     Task.WhenAll(taskList).Wait();
     Console.WriteLine("waited");
     await Task.WhenAny(taskList.Last(), Task.WhenAll(taskList));
