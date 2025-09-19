@@ -8,14 +8,14 @@ while (true)
 {
     Console.Write("$ ");
     var command = InputController.CollectInput();
-    //Console.WriteLine($"Collected input is '{command}'");
+    Console.WriteLine($"Collected input is '{command}'");
     var parsedCommand = new Parser().ParseCommand(command ?? string.Empty);
-    // var c = parsedCommand;
-    // while (c is not null)
-    // {
-    //     Console.WriteLine($"{c.Command}, {string.Join(" ", c.Args)}");
-    //     c = c.targetChild;
-    // }
+    var c = parsedCommand;
+    while (c is not null)
+    {
+        Console.WriteLine($"{c.Command}, {string.Join(" ", c.Args)}");
+        c = c.targetChild;
+    }
     if (parsedCommand is null)
     {
         Console.WriteLine($"{command}: command not found");
