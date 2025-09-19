@@ -44,7 +44,7 @@ while (true)
     {
         foreach (var task in taskList)
         {
-            Console.WriteLine($"{task.Status}, {task.ToString}");
+            Console.WriteLine($"{task.Status}, {task.Id}");
         }
         await Task.Delay(10);
         if (taskList.Select(x => x.IsCompleted).All(x => x))
