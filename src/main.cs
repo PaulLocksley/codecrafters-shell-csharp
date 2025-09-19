@@ -41,19 +41,8 @@ try
             taskList.Add(userCommand.Run());
             userCommand = userCommand.targetCommand;
         }
-        foreach (var task in taskList)
-        {
-            task.ContinueWith(t =>
-            {
-                if (t.IsFaulted)
-                    Console.WriteLine($"Task failed: {t.Exception?.Message}");
-                else if (t.IsCompleted)
-                    Console.WriteLine($"Task completed successfully.");
-            });
-        }
 
-
-        Task.WhenAny(taskList.Last(), Task.WhenAll(taskList)).Wait();
+        Task.WhenAny(Task.WhenAll(taskList)).Wait();//,taskList.Last() ).Wait();
         userCommand = parent_command;
         while (userCommand is not null)
         { //this can be deleted now, but I think I'm leaving it in for safety.
