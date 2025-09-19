@@ -20,6 +20,18 @@ try
         //     Console.WriteLine($"{c.Command}, {string.Join(" ", c.Args)}");
         //     c = c.targetChild;
         // }
+        int availableThreads, completionPortThreads;
+        System.Threading.ThreadPool.GetAvailableThreads(out availableThreads, out completionPortThreads);
+
+        Console.WriteLine($"Available threads: {availableThreads}");
+        Console.WriteLine($"Completion Port threads: {completionPortThreads}");
+
+        // Check the current number of threads in the pool
+        System.Threading.ThreadPool.GetMinThreads(out int minWorkerThreads, out int minCompletionPortThreads);
+        System.Threading.ThreadPool.GetMaxThreads(out int maxWorkerThreads, out int maxCompletionPortThreads);
+
+        Console.WriteLine($"Min Worker Threads: {minWorkerThreads}");
+        Console.WriteLine($"Max Worker Threads: {maxWorkerThreads}");
         if (parsedCommand is null)
         {
             Console.WriteLine($"{command}: command not found");
