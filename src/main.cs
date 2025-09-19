@@ -42,9 +42,7 @@ while (true)
 
 
     Console.WriteLine("starting wait");
-    Task.WhenAll(taskList).Wait();
-    Console.WriteLine("waited");
-    await Task.WhenAny(taskList.Last(), Task.WhenAll(taskList));
+    Task.WhenAny(taskList.Last(), Task.WhenAll(taskList)).Wait();
     Console.WriteLine("done");
     userCommand = parent_command;
     while (userCommand is not null)
