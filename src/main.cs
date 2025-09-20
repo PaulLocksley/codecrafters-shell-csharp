@@ -46,9 +46,14 @@ public class Program
                     taskList.Add(userCommand.Run());
                     userCommand = userCommand.targetCommand;
                 }
-                if (command?.Contains('|') ?? false)
-                    await Task.Delay(25000);
-                await Task.WhenAny(utils.AnyFaultedOrAllDone(taskList, cts.Token), Task.WhenAll(taskList), taskList.Last());
+                while (areTasksRunning(taskList))
+                {
+                    if (Console.KeyAvailable)
+                    {
+                        var _ = Console.ReadKey(intercept: true);
+                    }
+                    await Task.Delay(100);
+                }
                 userCommand = parent_command;
                 cts.Cancel();
                 while (userCommand is not null)
@@ -63,5 +68,27 @@ public class Program
         {
             Console.WriteLine($"Crashed with {e}");
         }
+    }
+
+    private static bool areTasksRunning(IEnumerable<Task> tasks)
+    {
+
+        foreach (var task in tasks)
+        {
+            if (task.IsFaulted)
+            {
+                Console.WriteLine(task.Exception);
+                return false;
+            }
+        }
+        if (tasks.All(x => x.IsCompleted))
+            return false;
+
+        if (tasks.Last().IsCompleted)
+            return false;
+
+
+        return true;
+
     }
 }
