@@ -126,11 +126,13 @@ public class BaseCommand
       int ReadByte = -1;
       int lastByte = 10;
       await Task.Delay(25);
+      var sb = new StringBuilder();
       while (output.CanRead)
       {
          ReadByte = output.ReadByte();
          if (ReadByte == -1)
             break;
+         sb.Append((char)ReadByte);
          if (targetCommand is not null)
          {
             if (targetCommand.standardIn is null) { throw new Exception("Target child has stdin not set;"); }
@@ -155,6 +157,7 @@ public class BaseCommand
          targetCommand.standardInClosed = true;
       standardOut?.Flush();
       output.Close();
+      Console.WriteLine($"Output for process {UserCommandInput.Args[0]} is {sb.ToString()}");
       return;
    }
 
