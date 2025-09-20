@@ -20,7 +20,6 @@ public class RunExe : BaseCommand
         }
         return Task.Run(async () =>
         {
-            Console.WriteLine($"starting on {commandsToEvaluate[0]}");
             var command = commandsToEvaluate[0];
             var args = commandsToEvaluate[1..];
             if (Type.TryFindExe(command, out string filePath))
@@ -43,33 +42,25 @@ public class RunExe : BaseCommand
                         task.Start();
 
 
-                        Console.WriteLine($"Task Started {command}");
                         var outTask = WriteToStdOut(task.StandardOutput);
                         var errTask = WriteToStdErr(task.StandardError);
-                        Console.WriteLine($"before input {command}");
                         if (standardIn is not null)
                         {
-                            Console.WriteLine($"starting input read begin{command}");
                             while (!task.HasExited)
                             {
-                                Console.WriteLine($"starting input read{command}");
                                 if (standardIn.Count == 0 && standardInClosed) { break; }
-                                Console.WriteLine($"still in input read {command}");
                                 if (standardIn.Count == 0)
                                 {
                                     //todo: Something around the lifetimes of closing processes.
                                     //removing the delay allows for some to work but not others. 
                                     //look at global quit logic.
-                                    Console.WriteLine($"nothing in queue for {command}");
                                     continue;
                                 }
-                                Console.WriteLine($"input found for {command}");
                                 if (standardIn.TryDequeue(out byte result))
                                     task.StandardInput.BaseStream.WriteByte(result);
                             }
                             task.StandardInput.Close();
                         }
-                        Console.WriteLine($"input {command}");
                         await Task.WhenAll(task.WaitForExitAsync(), outTask, errTask);
                     }
 

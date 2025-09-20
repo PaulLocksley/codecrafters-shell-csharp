@@ -157,7 +157,6 @@ public class BaseCommand
          targetCommand.standardInClosed = true;
       standardOut?.Flush();
       output.Close();
-      Console.WriteLine($"Output for process {UserCommandInput.Args[0]} is {sb.ToString()}");
       return;
    }
 
