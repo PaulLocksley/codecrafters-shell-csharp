@@ -129,7 +129,7 @@ public class BaseCommand
       var output = streamReader.BaseStream;
       int ReadByte = -1;
       int lastByte = 10;
-      await Task.Delay(250 * parent_count);
+      await Task.Delay(25 * parent_count);
       while (output.CanRead)
       {
          ReadByte = output.ReadByte();
@@ -137,7 +137,7 @@ public class BaseCommand
          {
             if (parent.HasExited)
                break;
-            Task.Delay(50).Wait();
+            Task.Delay(5).Wait();
             continue;
          }
          if (targetCommand is not null)
