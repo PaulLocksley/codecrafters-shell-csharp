@@ -48,7 +48,9 @@ public class RunExe : BaseCommand
                         {
                             while (!task.HasExited)
                             {
+                                Console.WriteLine($"starting input read{command}");
                                 if (standardIn.Count == 0 && standardInClosed) { break; }
+                                Console.WriteLine($"still in input read {command}");
                                 if (standardIn.Count == 0)
                                 {
                                     //todo: Something around the lifetimes of closing processes.
