@@ -15,7 +15,7 @@ public class BaseCommand
    public bool standardInClosed = false;
    public Stream? StandardError;
    public BaseCommand? targetCommand = null;
-   public int parent_count = 0;
+   public int parent_count = 1;
    public virtual Task Run()
    {
       throw new NotImplementedException("Command not implemented.");
