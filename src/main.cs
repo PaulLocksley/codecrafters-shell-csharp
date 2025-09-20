@@ -48,6 +48,7 @@ public class Program
                     taskList.Add(userCommand.Run());
                     userCommand = userCommand.targetCommand;
                 }
+                await Task.Delay(100);
                 while (areTasksRunning(in taskList))
                 {
                     if (Console.KeyAvailable)
@@ -75,7 +76,6 @@ public class Program
 
         foreach (var task in tasks)
         {
-            //Console.WriteLine(task.Status);
             if (task.IsFaulted)
             {
                 Console.WriteLine(task.Exception);
@@ -88,7 +88,6 @@ public class Program
         if (tasks.Last().IsCompleted)
             return false;
 
-        //Console.WriteLine("running");
         return true;
 
     }
