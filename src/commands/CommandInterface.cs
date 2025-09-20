@@ -127,8 +127,7 @@ public class BaseCommand
       var output = streamReader.BaseStream;
       int ReadByte = -1;
       int lastByte = 10;
-      Console.WriteLine($"Task {UserCommandInput.Args[0]} delay is {100 * parent_count}");
-      await Task.Delay(100 * parent_count);
+      await Task.Delay(250 * parent_count);
       while (output.CanRead)
       {
          ReadByte = output.ReadByte();
