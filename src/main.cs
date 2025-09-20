@@ -54,7 +54,7 @@ public class Program
                     {
                         Console.ReadKey(intercept: true);
                     }
-                    await Task.Delay(1000);
+                    await Task.Delay(100);
                 }
                 userCommand = parent_command;
                 cts.Cancel();

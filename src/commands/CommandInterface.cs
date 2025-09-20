@@ -1,4 +1,5 @@
 ﻿
+using System.Collections.Concurrent;
 using System.ComponentModel.DataAnnotations;
 using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
@@ -10,7 +11,7 @@ public class BaseCommand
 {
    public UserCommand UserCommandInput;
    public Stream? standardOut;
-   public Queue<Byte>? standardIn;
+   public ConcurrentQueue<Byte>? standardIn;
    public bool standardInClosed = false;
    public Stream? StandardError;
    public BaseCommand? targetCommand = null;
@@ -24,7 +25,7 @@ public class BaseCommand
       UserCommandInput = command;
       if (sourceCommand is not null)
       {
-         standardIn = new Queue<byte>();
+         standardIn = new ConcurrentQueue<byte>();
       }
       if (UserCommandInput.stdout is not null)
       {
@@ -124,7 +125,7 @@ public class BaseCommand
       var output = streamReader.BaseStream;
       int ReadByte = -1;
       int lastByte = 10;
-      await Task.Delay(500);
+      await Task.Delay(25);
       while (output.CanRead)
       {
          ReadByte = output.ReadByte();
