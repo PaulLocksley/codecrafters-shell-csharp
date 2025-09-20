@@ -48,14 +48,12 @@ public class Program
                     taskList.Add(userCommand.Run());
                     userCommand = userCommand.targetCommand;
                 }
-                Thread.Sleep(1000);
                 while (areTasksRunning(in taskList))
                 {
                     if (Console.KeyAvailable)
                     {
                         Console.ReadKey(intercept: true);
                     }
-                    Thread.Sleep(100);
                 }
                 userCommand = parent_command;
                 cts.Cancel();
