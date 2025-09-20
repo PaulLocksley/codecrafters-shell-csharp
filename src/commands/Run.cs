@@ -61,7 +61,7 @@ public class RunExe : BaseCommand
                                     //removing the delay allows for some to work but not others. 
                                     //look at global quit logic.
                                     Console.WriteLine($"nothing in queue for {command}");
-                                    Task.Delay(25).Wait();
+                                    Task.Delay(1000).Wait();
                                     continue;
                                 }
                                 Console.WriteLine($"input found for {command}");
