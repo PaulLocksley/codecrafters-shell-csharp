@@ -42,7 +42,7 @@ public class RunExe : BaseCommand
                         task.Start();
 
 
-                        var outTask = WriteToStdOut(task.StandardOutput);
+                        var outTask = WriteToStdOut(task.StandardOutput, task);
                         var errTask = WriteToStdErr(task.StandardError);
                         if (standardIn is not null)
                         {

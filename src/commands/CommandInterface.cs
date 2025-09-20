@@ -1,11 +1,13 @@
 ﻿
 using System.Collections.Concurrent;
 using System.ComponentModel.DataAnnotations;
+using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
 using System.Runtime.InteropServices.Marshalling;
 using System.Runtime.Serialization;
 using System.Text;
+using Microsoft.VisualBasic;
 
 public class BaseCommand
 {
@@ -122,7 +124,7 @@ public class BaseCommand
       });
       output.Close();
    }
-   public async Task WriteToStdOut(StreamReader streamReader)
+   public async Task WriteToStdOut(StreamReader streamReader, Process parent)
    {
       var output = streamReader.BaseStream;
       int ReadByte = -1;
@@ -132,7 +134,12 @@ public class BaseCommand
       {
          ReadByte = output.ReadByte();
          if (ReadByte == -1)
-            break;
+         {
+            if (parent.HasExited)
+               break;
+            Task.Delay(50).Wait();
+            continue;
+         }
          if (targetCommand is not null)
          {
             if (targetCommand.standardIn is null) { throw new Exception("Target child has stdin not set;"); }
