@@ -15,6 +15,7 @@ public class BaseCommand
    public bool standardInClosed = false;
    public Stream? StandardError;
    public BaseCommand? targetCommand = null;
+   public int parent_count = 0;
    public virtual Task Run()
    {
       throw new NotImplementedException("Command not implemented.");
@@ -26,6 +27,7 @@ public class BaseCommand
       if (sourceCommand is not null)
       {
          standardIn = new ConcurrentQueue<byte>();
+         parent_count = 1 + sourceCommand.parent_count;
       }
       if (UserCommandInput.stdout is not null)
       {
@@ -125,7 +127,7 @@ public class BaseCommand
       var output = streamReader.BaseStream;
       int ReadByte = -1;
       int lastByte = 10;
-      await Task.Delay(400);
+      await Task.Delay(100 * parent_count);
       while (output.CanRead)
       {
          ReadByte = output.ReadByte();
