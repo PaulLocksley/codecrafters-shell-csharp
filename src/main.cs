@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using System.Diagnostics.CodeAnalysis;
 using System.Net;
 using System.Net.Sockets;
@@ -14,6 +15,7 @@ public class Program
             {
                 Console.Write("$ ");
                 var command = InputController.CollectInput();
+                //var command = "cat /tmp/baz/file-50 | head -n 5 | wc";
                 CancellationTokenSource cts = new();
                 //Console.WriteLine($"Collected input is '{command}'");
                 var parsedCommand = new Parser().ParseCommand(command ?? string.Empty);
@@ -50,9 +52,9 @@ public class Program
                 {
                     if (Console.KeyAvailable)
                     {
-                        var _ = Console.ReadKey(intercept: true);
+                        Console.ReadKey(intercept: true);
                     }
-                    await Task.Delay(100);
+                    await Task.Delay(1000);
                 }
                 userCommand = parent_command;
                 cts.Cancel();

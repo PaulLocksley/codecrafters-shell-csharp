@@ -1,5 +1,6 @@
 ﻿
 using System.ComponentModel.DataAnnotations;
+using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
 using System.Runtime.InteropServices.Marshalling;
 using System.Runtime.Serialization;
@@ -118,13 +119,12 @@ public class BaseCommand
       });
       output.Close();
    }
-   public Task WriteToStdOut(StreamReader streamReader)
+   public async Task WriteToStdOut(StreamReader streamReader)
    {
       var output = streamReader.BaseStream;
       int ReadByte = -1;
       int lastByte = 10;
-
-      Task.Delay(50).Wait();
+      await Task.Delay(500);
       while (output.CanRead)
       {
          ReadByte = output.ReadByte();
@@ -154,7 +154,7 @@ public class BaseCommand
          targetCommand.standardInClosed = true;
       standardOut?.Flush();
       output.Close();
-      return Task.CompletedTask;
+      return;
    }
 
    public void CloseFiles()

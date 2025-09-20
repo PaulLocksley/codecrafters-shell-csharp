@@ -42,10 +42,14 @@ public class RunExe : BaseCommand
                         task.StartInfo.RedirectStandardError = true;
                         task.Start();
 
+
+                        Console.WriteLine($"Task Started {command}");
                         var outTask = WriteToStdOut(task.StandardOutput);
                         var errTask = WriteToStdErr(task.StandardError);
+                        Console.WriteLine($"before input {command}");
                         if (standardIn is not null)
                         {
+                            Console.WriteLine($"starting input read begin{command}");
                             while (!task.HasExited)
                             {
                                 Console.WriteLine($"starting input read{command}");
@@ -66,6 +70,7 @@ public class RunExe : BaseCommand
                             }
                             task.StandardInput.Close();
                         }
+                        Console.WriteLine($"input {command}");
                         await Task.WhenAll(task.WaitForExitAsync(), outTask, errTask);
                     }
 
