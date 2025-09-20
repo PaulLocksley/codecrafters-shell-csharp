@@ -77,7 +77,7 @@ public class Program
 
         foreach (var task in tasks)
         {
-            Console.WriteLine(task.Status);
+            //Console.WriteLine(task.Status);
             if (task.IsFaulted)
             {
                 Console.WriteLine(task.Exception);
@@ -90,7 +90,7 @@ public class Program
         if (tasks.Last().IsCompleted)
             return false;
 
-        Console.WriteLine("running");
+        //Console.WriteLine("running");
         return true;
 
     }
