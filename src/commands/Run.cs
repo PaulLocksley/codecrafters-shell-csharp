@@ -20,6 +20,7 @@ public class RunExe : BaseCommand
         }
         return Task.Run(async () =>
         {
+            Console.WriteLine($"starting on {commandsToEvaluate[0]}");
             var command = commandsToEvaluate[0];
             var args = commandsToEvaluate[1..];
             if (Type.TryFindExe(command, out string filePath))
