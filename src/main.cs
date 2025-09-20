@@ -46,7 +46,7 @@ public class Program
                     taskList.Add(userCommand.Run());
                     userCommand = userCommand.targetCommand;
                 }
-                while (areTasksRunning(taskList))
+                while (areTasksRunning(in taskList))
                 {
                     if (Console.KeyAvailable)
                     {
@@ -70,11 +70,12 @@ public class Program
         }
     }
 
-    private static bool areTasksRunning(IEnumerable<Task> tasks)
+    private static bool areTasksRunning(in List<Task> tasks)
     {
 
         foreach (var task in tasks)
         {
+            Console.WriteLine(task.Status);
             if (task.IsFaulted)
             {
                 Console.WriteLine(task.Exception);
@@ -87,7 +88,7 @@ public class Program
         if (tasks.Last().IsCompleted)
             return false;
 
-
+        Console.WriteLine("running");
         return true;
 
     }
