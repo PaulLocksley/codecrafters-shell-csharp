@@ -54,9 +54,11 @@ public class RunExe : BaseCommand
                                     //todo: Something around the lifetimes of closing processes.
                                     //removing the delay allows for some to work but not others. 
                                     //look at global quit logic.
+                                    Console.WriteLine($"nothing in queue for {command}");
                                     Task.Delay(25).Wait();
                                     continue;
                                 }
+                                Console.WriteLine($"input found for {command}");
                                 task.StandardInput.BaseStream.WriteByte(standardIn.Dequeue());
 
                             }
