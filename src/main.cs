@@ -14,8 +14,8 @@ public class Program
             while (true)
             {
                 Console.Write("$ ");
-                var command = InputController.CollectInput();
-                //var command = "cat /tmp/baz/file-50 | head -n 5 | wc";
+                //var command = InputController.CollectInput();
+                var command = "cat /tmp/baz/file-50 | head -n 5 | wc";
                 CancellationTokenSource cts = new();
                 //Console.WriteLine($"Collected input is '{command}'");
                 var parsedCommand = new Parser().ParseCommand(command ?? string.Empty);
