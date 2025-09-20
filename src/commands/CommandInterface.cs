@@ -125,7 +125,7 @@ public class BaseCommand
       var output = streamReader.BaseStream;
       int ReadByte = -1;
       int lastByte = 10;
-      await Task.Delay(5000);
+      await Task.Delay(400);
       while (output.CanRead)
       {
          ReadByte = output.ReadByte();
