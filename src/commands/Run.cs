@@ -66,7 +66,6 @@ public class RunExe : BaseCommand
                                     }
                                 }
                             }
-                            Debug.WriteLine($"{command} done reading input");
                             try { task.StandardInput.Close(); } catch { }
                         }
                         await Task.WhenAll(task.WaitForExitAsync(), outTask, errTask);
