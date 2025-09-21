@@ -55,7 +55,15 @@ public class RunExe : BaseCommand
                                 }
                                 if (standardIn.TryDequeue(out byte result))
                                 {
-                                    task.StandardInput.BaseStream.WriteByte(result);
+                                    try
+                                    {
+                                        task.StandardInput.BaseStream.WriteByte(result);
+                                    }
+                                    catch (Exception e)
+                                    {
+                                        if (task.HasExited) { break; }
+                                        Console.WriteLine($"Failed to write to queue with {e}");
+                                    }
                                 }
                             }
                             task.StandardInput.Close();

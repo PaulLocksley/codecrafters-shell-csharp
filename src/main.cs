@@ -15,16 +15,9 @@ public class Program
             {
                 Console.Write("$ ");
                 var command = InputController.CollectInput();
-                //var command = "cat /tmp/baz/file-50 | head -n 5 | wc";
-                CancellationTokenSource cts = new();
+                //var command = "tail -f /tmp/baz/file-50 | head -n 5";
                 //Console.WriteLine($"Collected input is '{command}'");
                 var parsedCommand = new Parser().ParseCommand(command ?? string.Empty);
-                var c = parsedCommand;
-                // while (c is not null)
-                // {
-                //     Console.WriteLine($"{c.Command}, {string.Join(" ", c.Args)}");
-                //     c = c.targetChild;
-                // }
 
                 if (parsedCommand is null)
                 {
@@ -56,7 +49,6 @@ public class Program
                     }
                 }
                 userCommand = parent_command;
-                cts.Cancel();
                 while (userCommand is not null)
                 {
                     userCommand.CloseFiles();
