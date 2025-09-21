@@ -47,14 +47,14 @@ public class Program
                         Console.ReadKey(intercept: true);
                     }
                 }
-                Console.WriteLine("done");
-                userCommand = parent_command;
-                while (userCommand is not null)
-                {
-                    userCommand.CloseFiles();
-                    userCommand = userCommand.targetCommand;
-                }
-                Console.WriteLine("done2");
+                // Console.WriteLine("done");
+                // userCommand = parent_command;
+                // while (userCommand is not null)
+                // {
+                //     userCommand.CloseFiles();
+                //     userCommand = userCommand.targetCommand;
+                // }
+                // Console.WriteLine("done2");
             }
         }
         catch (Exception e)
