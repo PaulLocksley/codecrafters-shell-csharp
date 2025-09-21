@@ -40,6 +40,8 @@ public class RunExe : BaseCommand
                         }
                         task.StartInfo.RedirectStandardOutput = true;
                         task.StartInfo.RedirectStandardError = true;
+                        task.StartInfo.StandardOutputEncoding = Encoding.ASCII;
+                        task.StartInfo.StandardInputEncoding = Encoding.ASCII;
                         task.StartInfo.CreateNoWindow = true;
                         task.Start();
                         var outTask = WriteToStdOut(task.StandardOutput, task);
