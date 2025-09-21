@@ -83,7 +83,8 @@ public class RunExe : BaseCommand
             }
             else
             {
-                WriteToStdOut($"{command}: command not found\n");
+                //WriteToStdOut($"{command}: command not found\n");
+                HistoryCache.Instance.AddToHistory(command);
             }
             if (targetCommand is not null)
                 targetCommand.standardInClosed = true;

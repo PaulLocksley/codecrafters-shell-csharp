@@ -71,6 +71,7 @@ public class BaseCommand
             Command.Echo => new Echo(UserCommandInput.targetChild, this),
             Command.Type => new Type(UserCommandInput.targetChild, this),
             Command.Pwd => new Pwd(UserCommandInput.targetChild, this),
+            Command.History => new History(UserCommandInput.targetChild, this),
             Command.Cd => new Cd(UserCommandInput.targetChild, this),
             _ => new RunExe(UserCommandInput.targetChild, this),
          };

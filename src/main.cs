@@ -14,6 +14,7 @@ public class Program
             {
                 Console.Write("$ ");
                 var command = InputController.CollectInput();
+                HistoryCache.Instance.AddToHistory(command?.Trim() ?? string.Empty);
                 //var command = "tail -f /tmp/baz/file-50 | head -n 5";//
                 //Console.WriteLine($"Collected input is '{command}'");
                 var parsedCommand = new Parser().ParseCommand(command ?? string.Empty);
@@ -30,6 +31,7 @@ public class Program
                     Command.Echo => new Echo(parsedCommand),
                     Command.Type => new Type(parsedCommand),
                     Command.Pwd => new Pwd(parsedCommand),
+                    Command.History => new History(parsedCommand),
                     Command.Cd => new Cd(parsedCommand),
                     _ => new RunExe(parsedCommand),
                 };

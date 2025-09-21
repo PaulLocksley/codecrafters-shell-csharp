@@ -7,6 +7,7 @@ public enum Command
     Type,
     Pwd,
     Cd,
+    History,
     None,
 }
 

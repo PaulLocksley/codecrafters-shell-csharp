@@ -19,6 +19,18 @@ public partial class InputController
         {
             keyIn = Console.ReadKey(intercept: true);
             //Console.WriteLine((int)keyIn.KeyChar);
+            if (keyIn.Key == ConsoleKey.UpArrow || keyIn.Key == ConsoleKey.DownArrow)
+            {
+                var currentFullInput = string.Join("", input) + currentWord.ToString();
+                var newInput = keyIn.Key == ConsoleKey.UpArrow ?
+                    HistoryCache.Instance.GetOlder(currentFullInput) :
+                    HistoryCache.Instance.GetNewer(currentFullInput);
+                Console.Write($"\n$ {newInput}");
+                currentWord.Clear();
+                input.Clear();
+                input = [.. newInput.Split(" ").Select(w => w + " ")];
+                continue;
+            }
             if (keyIn.KeyChar == 10 || keyIn.KeyChar == 13)//return
             {
                 Console.Write("\n");
