@@ -14,12 +14,6 @@ public class Program
             {
                 Console.Write("$ ");
                 var command = InputController.CollectInput();
-                if (command.Contains("tail -f"))
-                {
-                    Console.WriteLine("The stuck one?");
-                    Task.Delay(500).Wait();//yeah.
-                    Console.WriteLine("Thdd?");
-                }
                 //var command = "tail -f /tmp/baz/file-50 | head -n 5";
                 //Console.WriteLine($"Collected input is '{command}'");
                 var parsedCommand = new Parser().ParseCommand(command ?? string.Empty);
@@ -56,7 +50,7 @@ public class Program
                 userCommand = parent_command;
                 while (userCommand is not null)
                 {
-                    userCommand.CloseFiles();
+                    //userCommand.CloseFiles();
                     userCommand = userCommand.targetCommand;
                 }
             }
