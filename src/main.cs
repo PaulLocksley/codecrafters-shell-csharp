@@ -18,6 +18,7 @@ public class Program
                 {
                     Console.WriteLine("The stuck one?");
                     Task.Delay(500).Wait();//yeah.
+                    Console.WriteLine("Thdd?");
                 }
                 //var command = "tail -f /tmp/baz/file-50 | head -n 5";
                 //Console.WriteLine($"Collected input is '{command}'");
