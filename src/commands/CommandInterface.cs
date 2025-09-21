@@ -26,13 +26,11 @@ public class BaseCommand
 
    public BaseCommand(UserCommand command, BaseCommand? sourceCommand = null)
    {
-      Console.WriteLine($"{command.Args[0]} - source {sourceCommand}");
       UserCommandInput = command;
       if (sourceCommand is not null)
       {
          standardIn = new ConcurrentQueue<byte>();
          parent_count = 1 + sourceCommand.parent_count;
-         Console.WriteLine($"{command.Args[0]} insetup {standardIn}");
       }
       if (UserCommandInput.stdout is not null)
       {
