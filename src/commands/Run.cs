@@ -22,6 +22,7 @@ public class RunExe : BaseCommand
         {
             var command = commandsToEvaluate[0];
             var args = commandsToEvaluate[1..];
+            Console.WriteLine($"Runing on command: {command}");
             if (Type.TryFindExe(command, out string filePath))
             {
                 try
@@ -57,7 +58,10 @@ public class RunExe : BaseCommand
                                     continue;
                                 }
                                 if (standardIn.TryDequeue(out byte result))
+                                {
+                                    Console.WriteLine($"{command} writing byte out");
                                     task.StandardInput.BaseStream.WriteByte(result);
+                                }
                             }
                             task.StandardInput.Close();
                         }
