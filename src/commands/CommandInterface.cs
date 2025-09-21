@@ -4,6 +4,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices.Marshalling;
 using System.Runtime.Serialization;
 using System.Text;
@@ -126,44 +127,52 @@ public class BaseCommand
    }
    public async Task WriteToStdOut(StreamReader streamReader, Process parent)
    {
-      var output = streamReader.BaseStream;
-      int ReadByte = -1;
-      int lastByte = 10;
-      await Task.Delay(25 * parent_count);
-      while (!parent.HasExited)
+      try
       {
-         if (streamReader.Peek() < 0)
+         int ReadByte = -1;
+         int lastByte = 10;
+         await Task.Delay(25 * parent_count); //gross hack.
+         Console.WriteLine("doing background work");
+         while (!parent.HasExited || streamReader.Peek() >= 0)
          {
-            Console.WriteLine("Hey, peeked!");
-            Task.Delay(5).Wait();
-            continue;
+            if (streamReader.Peek() < 0)
+            {
+               Console.WriteLine("Hey, peeked!");
+               await Task.Delay(5);
+               continue;
+
+            }
+            ReadByte = streamReader.Read();
+            if (targetCommand is not null)
+            {
+               if (targetCommand.standardIn is null) { throw new Exception("Target child has stdin not set;"); }
+               targetCommand.standardIn?.Enqueue((byte)ReadByte);
+            }
+            else if (standardOut is not null)
+            {
+               standardOut.WriteByte((byte)ReadByte);
+            }
+            else
+            {
+               Console.Write((char)ReadByte);
+            }
+            lastByte = ReadByte;
          }
-         ReadByte = output.ReadByte();
+         if (lastByte != 10)
+         {
+            if (standardOut is null) { Console.Write('\n'); }
+            else { standardOut.WriteByte((byte)'\n'); }
+         }
          if (targetCommand is not null)
-         {
-            if (targetCommand.standardIn is null) { throw new Exception("Target child has stdin not set;"); }
-            targetCommand.standardIn?.Enqueue((byte)ReadByte);
-         }
-         else if (standardOut is not null)
-         {
-            standardOut.WriteByte((byte)ReadByte);
-         }
-         else
-         {
-            Console.Write((char)ReadByte);
-         }
-         lastByte = ReadByte;
+            targetCommand.standardInClosed = true;
+         standardOut?.Flush();
+         streamReader.Close();
+         return;
       }
-      if (lastByte != 10)
+      catch (Exception e)
       {
-         if (standardOut is null) { Console.Write('\n'); }
-         else { standardOut.WriteByte((byte)'\n'); }
+         Console.WriteLine($"failed to write to stdout of process {UserCommandInput.Args[0]} with error {e}");
       }
-      if (targetCommand is not null)
-         targetCommand.standardInClosed = true;
-      standardOut?.Flush();
-      output.Close();
-      return;
    }
 
    public void CloseFiles()

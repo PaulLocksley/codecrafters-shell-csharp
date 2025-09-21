@@ -49,12 +49,10 @@ public class RunExe : BaseCommand
                         {
                             while (!task.HasExited)
                             {
+                                Console.WriteLine($"{command} looking at it. out");
                                 if (standardIn.Count == 0 && standardInClosed) { break; }
                                 if (standardIn.Count == 0)
                                 {
-                                    //todo: Something around the lifetimes of closing processes.
-                                    //removing the delay allows for some to work but not others. 
-                                    //look at global quit logic.
                                     continue;
                                 }
                                 if (standardIn.TryDequeue(out byte result))
