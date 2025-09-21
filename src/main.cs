@@ -15,7 +15,10 @@ public class Program
                 Console.Write("$ ");
                 var command = InputController.CollectInput();
                 if (command.Contains("tail -f"))
+                {
+                    Console.WriteLine("The stuck one?");
                     Task.Delay(500).Wait();//yeah.
+                }
                 //var command = "tail -f /tmp/baz/file-50 | head -n 5";
                 //Console.WriteLine($"Collected input is '{command}'");
                 var parsedCommand = new Parser().ParseCommand(command ?? string.Empty);
