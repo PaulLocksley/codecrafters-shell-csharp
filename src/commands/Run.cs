@@ -33,7 +33,9 @@ public class RunExe : BaseCommand
                         {
                             task.StartInfo.RedirectStandardInput = true;
                         }
-                        task.StartInfo.FileName = command;
+                        task.StartInfo.FileName = "stdbuf";
+                        task.StartInfo.ArgumentList.Add("-oL");
+                        task.StartInfo.ArgumentList.Add(command);
                         foreach (var arg in args)
                         {
                             task.StartInfo.ArgumentList.Add(arg);
@@ -58,9 +60,8 @@ public class RunExe : BaseCommand
                                 {
                                     try
                                     {
-                                        //if (result == '\n')
-                                        //    Console.WriteLine($"writing new line to {command}");
                                         task.StandardInput.BaseStream.WriteByte(result);
+                                        task.StandardInput.BaseStream.Flush();
                                     }
                                     catch (Exception e)
                                     {
