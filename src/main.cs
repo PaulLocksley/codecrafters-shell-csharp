@@ -53,7 +53,6 @@ public class Program
                     userCommand.CloseFiles();
                     userCommand = userCommand.targetCommand;
                 }
-                break;
             }
         }
         catch (Exception e)
