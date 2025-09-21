@@ -39,27 +39,34 @@ public class RunExe : BaseCommand
                         }
                         task.StartInfo.RedirectStandardOutput = true;
                         task.StartInfo.RedirectStandardError = true;
+                        Console.WriteLine($"before start {command}, {standardIn}");
                         task.Start();
 
+                        Console.WriteLine($"after start {command}, {standardIn}");
 
                         var outTask = WriteToStdOut(task.StandardOutput, task);
                         var errTask = WriteToStdErr(task.StandardError);
+                        Console.WriteLine($"pre starting input");
+                        Console.WriteLine($"{command}, {standardIn}");
                         if (standardIn is not null)
                         {
+                            Console.WriteLine($"Starting input");
                             while (!task.HasExited)
                             {
+                                Console.WriteLine($"looping");
                                 if (standardIn.Count == 0 && standardInClosed) { break; }
                                 if (standardIn.Count == 0)
                                 {
                                     continue;
                                 }
+                                Console.WriteLine("Trye dequeueeeeee");
                                 if (standardIn.TryDequeue(out byte result))
                                 {
+                                    Console.WriteLine("worked");
                                     task.StandardInput.BaseStream.WriteByte(result);
                                 }
                             }
                             task.StandardInput.Close();
-                            Console.WriteLine($"Completed input for {command}");
                         }
                         await Task.WhenAll(task.WaitForExitAsync(), outTask, errTask);
                     }
