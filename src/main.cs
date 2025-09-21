@@ -12,10 +12,6 @@ public class Program
             var InputController = new InputController();
             while (true)
             {
-                var c = Type.TryFindExe("script", out _);
-                Console.WriteLine($"script {c}");
-                var k = Type.TryFindExe("unbuffer", out _);
-                Console.WriteLine($"unbuffer{k}");
                 Console.Write("$ ");
                 var command = InputController.CollectInput();
                 //var command = "tail -f /tmp/baz/file-50 | head -n 5";
