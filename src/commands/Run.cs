@@ -1,6 +1,7 @@
 ﻿
 using System.Diagnostics;
 using System.Globalization;
+using System.Text;
 
 public class RunExe : BaseCommand
 {
@@ -39,13 +40,13 @@ public class RunExe : BaseCommand
                         }
                         task.StartInfo.RedirectStandardOutput = true;
                         task.StartInfo.RedirectStandardError = true;
+                        task.StartInfo.CreateNoWindow = true;
                         task.Start();
-
-
                         var outTask = WriteToStdOut(task.StandardOutput, task);
                         var errTask = WriteToStdErr(task.StandardError);
                         if (standardIn is not null)
                         {
+                            task.StandardInput.AutoFlush = true;
                             while (!task.HasExited)
                             {
                                 if (standardIn.Count == 0 && standardInClosed) { break; }
@@ -57,6 +58,8 @@ public class RunExe : BaseCommand
                                 {
                                     try
                                     {
+                                        //if (result == '\n')
+                                        //    Console.WriteLine($"writing new line to {command}");
                                         task.StandardInput.BaseStream.WriteByte(result);
                                     }
                                     catch (Exception e)

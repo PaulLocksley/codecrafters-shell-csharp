@@ -13,8 +13,8 @@ public class Program
             while (true)
             {
                 Console.Write("$ ");
-                var command = InputController.CollectInput();
-                //var command = "tail -f /tmp/baz/file-50 | head -n 5";
+                //var command = InputController.CollectInput();
+                var command = "tail -f /tmp/baz/file-50 | head -n 5";
                 //Console.WriteLine($"Collected input is '{command}'");
                 var parsedCommand = new Parser().ParseCommand(command ?? string.Empty);
 
@@ -50,9 +50,10 @@ public class Program
                 userCommand = parent_command;
                 while (userCommand is not null)
                 {
-                    //userCommand.CloseFiles();
+                    userCommand.CloseFiles();
                     userCommand = userCommand.targetCommand;
                 }
+                break;
             }
         }
         catch (Exception e)
