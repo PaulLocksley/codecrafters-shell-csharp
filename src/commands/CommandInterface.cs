@@ -133,7 +133,6 @@ public class BaseCommand
          {
             int ReadByte = -1;
             int lastByte = 10;
-            await Task.Delay(25 * parent_count); //gross hack.
             while (!parent.HasExited || streamReader.Peek() >= 0)
             {
                if (streamReader.Peek() < 0)
