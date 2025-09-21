@@ -131,6 +131,7 @@ public class BaseCommand
       {
          try
          {
+            Task.Delay(100 * parent_count).Wait();
             int ReadByte = -1;
             int lastByte = 10;
             while (!parent.HasExited || streamReader.Peek() >= 0)
