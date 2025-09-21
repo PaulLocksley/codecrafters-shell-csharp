@@ -130,16 +130,14 @@ public class BaseCommand
       int ReadByte = -1;
       int lastByte = 10;
       await Task.Delay(25 * parent_count);
-      while (output.CanRead)
+      while (!parent.HasExited && output.CanRead)
       {
-         ReadByte = output.ReadByte();
-         if (ReadByte == -1)
+         if (streamReader.Peek() < 0)
          {
-            if (parent.HasExited)
-               break;
             Task.Delay(5).Wait();
             continue;
          }
+         ReadByte = output.ReadByte();
          if (targetCommand is not null)
          {
             if (targetCommand.standardIn is null) { throw new Exception("Target child has stdin not set;"); }

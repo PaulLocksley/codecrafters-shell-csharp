@@ -48,7 +48,6 @@ public class Program
                     taskList.Add(userCommand.Run());
                     userCommand = userCommand.targetCommand;
                 }
-                await Task.Delay(100);
                 while (areTasksRunning(in taskList))
                 {
                     if (Console.KeyAvailable)
