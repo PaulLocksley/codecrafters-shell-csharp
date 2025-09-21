@@ -133,7 +133,6 @@ public class BaseCommand
       {
          try
          {
-            Console.WriteLine($"Starting stdout for process {UserCommandInput.Args[0]}");
             int ReadByte = -1;
             int lastByte = 10;
             //await Task.Delay(25 * parent_count); //gross hack.
