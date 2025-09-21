@@ -32,6 +32,7 @@ public class RunExe : BaseCommand
                         if (standardIn is not null)
                         {
                             task.StartInfo.RedirectStandardInput = true;
+                            task.StartInfo.StandardInputEncoding = Encoding.ASCII;
                         }
                         task.StartInfo.FileName = command;
                         foreach (var arg in args)
@@ -41,7 +42,6 @@ public class RunExe : BaseCommand
                         task.StartInfo.RedirectStandardOutput = true;
                         task.StartInfo.RedirectStandardError = true;
                         task.StartInfo.StandardOutputEncoding = Encoding.ASCII;
-                        task.StartInfo.StandardInputEncoding = Encoding.ASCII;
                         task.StartInfo.CreateNoWindow = true;
                         task.Start();
                         var outTask = WriteToStdOut(task.StandardOutput, task);
