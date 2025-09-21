@@ -10,7 +10,6 @@ public class Program
         try
         {
             var InputController = new InputController();
-            // Uncomment this line to pass the first stage
             while (true)
             {
                 Console.Write("$ ");
