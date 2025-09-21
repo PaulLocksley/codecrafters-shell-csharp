@@ -23,8 +23,7 @@ public class RunExe : BaseCommand
         {
             var command = commandsToEvaluate[0];
             var args = commandsToEvaluate[1..];
-            var stdbuff = "stdbuff";
-            if (Type.TryFindExe(command, out string filePath) && Type.TryFindExe("stdbuff", out stdbuff))
+            if (Type.TryFindExe(command, out string filePath))
             {
                 try
                 {
@@ -34,9 +33,7 @@ public class RunExe : BaseCommand
                         {
                             task.StartInfo.RedirectStandardInput = true;
                         }
-                        task.StartInfo.FileName = stdbuff;
-                        task.StartInfo.ArgumentList.Add("-oL");
-                        task.StartInfo.ArgumentList.Add(command);
+                        task.StartInfo.FileName = command;
                         foreach (var arg in args)
                         {
                             task.StartInfo.ArgumentList.Add(arg);

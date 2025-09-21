@@ -135,13 +135,11 @@ public class BaseCommand
             int lastByte = 10;
             while (!parent.HasExited || streamReader.Peek() >= 0)
             {
-               if (streamReader.Peek() < 0)
-               {
-                  await Task.Delay(5);
-                  continue;
-
-               }
                ReadByte = streamReader.Read();
+               if (ReadByte == -1)
+               {
+                  await Task.Delay(100);
+               }
                if (targetCommand is not null)
                {
                   if (targetCommand.standardIn is null) { throw new Exception("Target child has stdin not set;"); }
